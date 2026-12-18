@@ -2,6 +2,15 @@
 
 # Local Model Usage History
 
+## 2026-12-18 · oMLX 0.8.6 (build `4345`)
+
+- stack: macos `27.0.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
+- global settings: burst=`balanced` · chunked_prefill=`False` · max_conc=`2` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
+- default: `Qwen3.8-27B-oQ8e-mtp`
+- models (9): `Inkling-2-Mini-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ4e-mtp`, `Qwen4-35B-A3B-oQ6e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`
+- change: oMLX version upgrade
+- note: oMLX 0.8.6 upgrade: fresh snapshot and full re-benchmark
+
 ## 2026-12-18 · oMLX 0.8.5 (build `4100`)
 
 - stack: macos `27.0.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`

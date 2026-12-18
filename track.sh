@@ -240,6 +240,7 @@ else:
             "models": [m for m in row["models"] if m not in private_models],
             "model_details": [md for md in row["model_details"] if md["id"] not in private_models],
         }
+        model_details = row["model_details"]
         if row.get("default_model") in private_models:
             row["default_model"] = "(private)"
 

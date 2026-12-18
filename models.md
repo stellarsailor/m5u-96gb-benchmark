@@ -2,7 +2,7 @@
 
 # Installed Models
 
-Snapshot as of **2026-12-18** · oMLX `0.8.5` · default: `Qwen3.8-27B-oQ8e-mtp`
+Snapshot as of **2026-12-18** · oMLX `0.8.6` · default: `Qwen3.8-27B-oQ8e-mtp`
 
 > Edit qualitative roles/impressions in `model_notes.json` (`en`/`ko`/`ja`); `track.sh` merges them here automatically.
 
