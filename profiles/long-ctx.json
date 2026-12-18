@@ -1,0 +1,7 @@
+{
+  "name": "long-ctx",
+  "prompt_lengths": [65536, 131072],
+  "context_profile": "code_python",
+  "generation_length": 128,
+  "notes": "long-context sweep (64k/128k)"
+}

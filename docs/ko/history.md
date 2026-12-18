@@ -1,0 +1,12 @@
+> 🌐 [English](../../history.md) · **한국어** · [日本語](../ja/history.md)
+
+# 로컬 모델 사용 히스토리
+
+## 2026-12-18 · oMLX 0.8.5 (build `4100`)
+
+- 런타임 스택: macos `27.0.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
+- 전역 설정: burst=`balanced` · chunked_prefill=`False` · max_conc=`2` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
+- 기본 모델: `Qwen3.8-27B-oQ8e-mtp`
+- 설치 모델 (9): `Inkling-2-Mini-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ4e-mtp`, `Qwen4-35B-A3B-oQ6e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`
+- 메모: Initial full baseline snapshot (oMLX 0.8.5, 11 LLM/VLM + 1 TTS)
+

@@ -1,0 +1,16 @@
+# Local raw API payload archives (full per-question outputs, kept locally only)
+results/raw/
+
+# Local private notes / env
+ACCESS.local.md
+.env
+.env.*
+
+# macOS / Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Local-only private archive (models excluded from the public repo)
+.private-models
+private/

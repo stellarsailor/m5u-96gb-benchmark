@@ -1,0 +1,8 @@
+{
+  "name": "batch",
+  "prompt_lengths": [4096],
+  "batch_sizes": [2, 4],
+  "context_profile": "code_python",
+  "generation_length": 128,
+  "notes": "batched concurrency scenario (4k, batch 2/4)"
+}

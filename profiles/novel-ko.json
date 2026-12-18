@@ -1,0 +1,7 @@
+{
+  "name": "novel-ko",
+  "prompt_lengths": [4096],
+  "context_profile": "novel_ko",
+  "generation_length": 128,
+  "notes": "Korean context scenario (4k)"
+}
