@@ -44,12 +44,16 @@ Core diary: `track.sh` (`history.md`, `models.md`); benchmark engine: `bench.sh`
 |---|---|---|---|
 | `profiles/baseline.json` | `code_python` | 1024, 4096, 32768 | 128 |
 | `profiles/novel-ko.json` | `novel_ko` | 4096 | 128 |
-| `profiles/long-ctx.json` (optional) | `code_python` | 65536, 131072 | 128 |
+| `profiles/long-ctx.json` (default) | `code_python` | 65536, 131072 | 128 |
 | `profiles/batch.json` (optional) | `code_python` | 4096 (batch 2, 4) | 128 |
+
+Default `./bench.sh --all` / `--model` suite runs baseline + novel-ko + long-ctx, then
+`accuracy.sh` (kmmlu:50, gsm8k:50, batch 8, deterministic) for each selected model.
+Use `--skip-accuracy` for throughput-only runs.
 
 ## Checklist
 
-- [x] `bench.sh` with `--all`, `--model`, `--profile`, `--note`, plus legacy scenario compatibility
+- [x] `bench.sh` with `--all`, `--model`, `--profile`, `--note`, `--skip-accuracy`, plus legacy scenario compatibility; default suite includes long-ctx and accuracy
 - [x] Auto-capture runtime stack (`omlx_build`, `macos`, `mlx`, `mlx_lm`, `mlx_vlm`) and model acceleration flags (`mtp`, `ple_ssd_offload`, `turboquant_kv`, `ane_prefill`, `a8_prefill`)
 - [x] Archive raw responses in `results/raw/`
 - [x] `report.py` generating `results/latest.md` (leaderboard pivot), `results/by-model.md`, and `results/diff.md`

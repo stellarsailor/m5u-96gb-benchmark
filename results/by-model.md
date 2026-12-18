@@ -27,6 +27,8 @@
 | 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 4666.6 | 129.7 | 877.7 | 7.77 | 57.8 | 60.8 | 94/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 NemoChonk baseline |
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 4970.9 | 134.7 | 6591.9 | 7.48 | 58.1 | 61.1 | 82/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 NemoChonk baseline |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 4716.2 | 85.8 | 868.5 | 11.75 | 57.9 | 61.3 | 92/100% | 0 | MTP | Korean context scenario (4k); oMLX 0.8.6 NemoChonk baseline |
+| 2026-12-18 | 0.8.6 | code_python | 65536 | 1 | 4903.2 | 145.7 | 13365.9 | 6.92 | 58.6 | 62.1 | 94/100% | 0 | MTP | long-context sweep (64k/128k); oMLX 0.8.6 NemoChonk long-context + accuracy |
+| 2026-12-18 | 0.8.6 | code_python | 131072 | 1 | 4723.5 | 164.4 | 27748.9 | 6.13 | 59.3 | 63.0 | 92/100% | 0 | MTP | long-context sweep (64k/128k); oMLX 0.8.6 NemoChonk long-context + accuracy |
 
 ## `Qwen3.6-35B-A3B-oQ8e-mtp`
 

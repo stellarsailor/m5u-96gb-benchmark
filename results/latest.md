@@ -8,17 +8,23 @@
 
 ## Leaderboard (Single Request — `PP / TG` tok/s)
 
-| model | quant | size GB | ctx | flags | code 1k | code 4k | code 32k | novel_ko 4k | peak GB |
-|---|---|---:|---:|---|---|---|---|---|---:|
-| `Qwen3.6-35B-A3B-oQ8e-mtp` | oQ8e-mtp | 37.8 | 256k | MTP | 1370.1 / **264.1** | 4050.8 / **214.5** | 6867.3 / **301.9** | 9234.0 / **237.4** | 38.6 |
-| `Qwen4-35B-A3B-oQ4e-mtp` | oQ4e-mtp | 34.4 | 1M | MTP, PLE-SSD, A8 | 1343.3 / **204.5** | 3346.6 / **193.3** | 8221.4 / **189.8** | 4818.7 / **133.9** | 24.3 |
-| `Qwen4-35B-A3B-oQ6e-mtp` | oQ6e-mtp | 47.6 | 1M | MTP, PLE-SSD, A8 | 722.3 / **171.7** | 2695.1 / **185.6** | 6775.7 / **226.3** | 4545.5 / **154.8** | 32.1 |
-| `Qwen4-35B-A3B-oQ8e-mtp` | oQ8e-mtp | 60.7 | 1M | MTP, PLE-SSD, A8 | 1770.3 / **203.0** | 5168.1 / **163.5** | 7003.3 / **223.1** | 4396.0 / **124.0** | 39.7 |
-| `Inkling-2-Mini-oQ4e-mtp` | oQ4e-mtp | 16.5 | 1M | MTP | 1780.9 / **105.8** | 3406.8 / **131.2** | 4257.4 / **138.0** | 4525.0 / **81.5** | 20.7 |
-| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | 1M | MTP | 3634.1 / **116.5** | 4666.6 / **129.7** | 4970.9 / **134.7** | 4716.2 / **85.8** | 58.1 |
-| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | 192k | MTP, PLE-SSD, A8 | 2006.5 / **148.5** | 2097.0 / **125.6** | 4270.5 / **100.0** | 2766.5 / **111.4** | 74.7 |
-| `gemma-4-26B-A4B-it-oQ8e-mtp` | oQ8e-mtp | 28.2 | 256k | MTP | 6769.7 / **188.4** | 4915.5 / **94.1** | 6381.7 / **113.5** | 7847.3 / **106.2** | 29.1 |
-| `Qwen3.8-27B-oQ8e-mtp` | oQ8e-mtp | 29.3 | 256k | MTP, A8 | 1858.2 / **90.8** | 1980.1 / **68.5** | 1698.0 / **129.8** | 1961.0 / **54.9** | 33.2 |
+| model | quant | size GB | ctx | flags | code 1k | code 4k | code 32k | code 64k | code 128k | novel_ko 4k | peak GB |
+|---|---|---:|---:|---|---|---|---|---|---|---|---:|
+| `Qwen3.6-35B-A3B-oQ8e-mtp` | oQ8e-mtp | 37.8 | 256k | MTP | 1370.1 / **264.1** | 4050.8 / **214.5** | 6867.3 / **301.9** | - | - | 9234.0 / **237.4** | 38.6 |
+| `Qwen4-35B-A3B-oQ4e-mtp` | oQ4e-mtp | 34.4 | 1M | MTP, PLE-SSD, A8 | 1343.3 / **204.5** | 3346.6 / **193.3** | 8221.4 / **189.8** | - | - | 4818.7 / **133.9** | 24.3 |
+| `Qwen4-35B-A3B-oQ6e-mtp` | oQ6e-mtp | 47.6 | 1M | MTP, PLE-SSD, A8 | 722.3 / **171.7** | 2695.1 / **185.6** | 6775.7 / **226.3** | - | - | 4545.5 / **154.8** | 32.1 |
+| `Qwen4-35B-A3B-oQ8e-mtp` | oQ8e-mtp | 60.7 | 1M | MTP, PLE-SSD, A8 | 1770.3 / **203.0** | 5168.1 / **163.5** | 7003.3 / **223.1** | - | - | 4396.0 / **124.0** | 39.7 |
+| `Inkling-2-Mini-oQ4e-mtp` | oQ4e-mtp | 16.5 | 1M | MTP | 1780.9 / **105.8** | 3406.8 / **131.2** | 4257.4 / **138.0** | - | - | 4525.0 / **81.5** | 20.7 |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | 1M | MTP | 3634.1 / **116.5** | 4666.6 / **129.7** | 4970.9 / **134.7** | 4903.2 / **145.7** | 4723.5 / **164.4** | 4716.2 / **85.8** | 59.3 |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | 192k | MTP, PLE-SSD, A8 | 2006.5 / **148.5** | 2097.0 / **125.6** | 4270.5 / **100.0** | - | - | 2766.5 / **111.4** | 74.7 |
+| `gemma-4-26B-A4B-it-oQ8e-mtp` | oQ8e-mtp | 28.2 | 256k | MTP | 6769.7 / **188.4** | 4915.5 / **94.1** | 6381.7 / **113.5** | - | - | 7847.3 / **106.2** | 29.1 |
+| `Qwen3.8-27B-oQ8e-mtp` | oQ8e-mtp | 29.3 | 256k | MTP, A8 | 1858.2 / **90.8** | 1980.1 / **68.5** | 1698.0 / **129.8** | - | - | 1961.0 / **54.9** | 33.2 |
+
+## Accuracy Summary (oMLX 0.8.6 — see `accuracy.md`)
+
+| model | quant | gsm8k | kmmlu |
+|---|---|---|---|
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | **98.0%** (49/50) | **90.0%** (45/50) |
 
 ## Detailed Measurements (oMLX 0.8.6)
 
@@ -62,5 +68,7 @@
 | 2026-12-18 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | code_python | 4096 | 1 | 4666.6 | 129.7 | 877.7 | 7.77 | 57.8 | 60.8 | 94/100% | 0 | MTP |
 | 2026-12-18 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | code_python | 32768 | 1 | 4970.9 | 134.7 | 6591.9 | 7.48 | 58.1 | 61.1 | 82/100% | 0 | MTP |
 | 2026-12-18 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | novel_ko | 4096 | 1 | 4716.2 | 85.8 | 868.5 | 11.75 | 57.9 | 61.3 | 92/100% | 0 | MTP |
+| 2026-12-18 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | code_python | 65536 | 1 | 4903.2 | 145.7 | 13365.9 | 6.92 | 58.6 | 62.1 | 94/100% | 0 | MTP |
+| 2026-12-18 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | code_python | 131072 | 1 | 4723.5 | 164.4 | 27748.9 | 6.13 | 59.3 | 63.0 | 92/100% | 0 | MTP |
 
 > Note: 2 legacy/verification row(s) marked `valid: false` in `results.jsonl` are preserved for auditability and excluded from the tables above.

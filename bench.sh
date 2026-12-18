@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # usage:
 #   ./bench.sh scenarios/<name>.json                              # legacy scenario file
-#   ./bench.sh --model <model_id> [--profile <path>]... [--note "..."]
-#   ./bench.sh --all [--profile <path>]... [--note "..."]
+#   ./bench.sh --model <model_id> [--profile <path>]... [--note "..."] [--skip-accuracy]
+#   ./bench.sh --all [--profile <path>]... [--note "..."] [--skip-accuracy]
 #
+# Default suite: throughput profiles/baseline.json + profiles/novel-ko.json + profiles/long-ctx.json,
+# then accuracy.sh (kmmlu:50,gsm8k:50) for every selected model.
 # Runs oMLX built-in benchmarks exclusively via the local gateway (8000 /v1/bench),
 # captures runtime stack & model acceleration flags, archives raw JSON to results/raw/,
 # appends normalized rows to results.jsonl, and regenerates results/*.md via report.py.
@@ -16,17 +18,19 @@ MODE=""
 SCEN_FILE=""
 MODEL_ID=""
 NOTE_OVERRIDE=""
+SKIP_ACCURACY="0"
 PROFILES=()
 
 usage() {
   cat <<'USAGE'
 usage:
   ./bench.sh scenarios/<name>.json
-  ./bench.sh --model <model_id> [--profile profiles/baseline.json ...] [--note "..."]
-  ./bench.sh --all [--profile profiles/baseline.json ...] [--note "..."]
+  ./bench.sh --model <model_id> [--profile profiles/baseline.json ...] [--note "..."] [--skip-accuracy]
+  ./bench.sh --all [--profile profiles/baseline.json ...] [--note "..."] [--skip-accuracy]
 
-When --model or --all is used without --profile, runs the standard pair:
-  profiles/baseline.json + profiles/novel-ko.json
+When --model or --all is used without --profile, runs the standard trio:
+  profiles/baseline.json + profiles/novel-ko.json + profiles/long-ctx.json
+Then runs accuracy.sh (kmmlu:50,gsm8k:50) for each selected model unless --skip-accuracy.
 USAGE
 }
 
@@ -53,6 +57,10 @@ while [[ $# -gt 0 ]]; do
     --note)
       NOTE_OVERRIDE="${2:?missing value for --note}"
       shift 2
+      ;;
+    --skip-accuracy)
+      SKIP_ACCURACY="1"
+      shift
       ;;
     -h|--help)
       usage
@@ -320,7 +328,7 @@ PY
 fi
 
 if [[ ${#PROFILES[@]} -eq 0 ]]; then
-  PROFILES=("profiles/baseline.json" "profiles/novel-ko.json")
+  PROFILES=("profiles/baseline.json" "profiles/novel-ko.json" "profiles/long-ctx.json")
 fi
 
 MODELS_LIST=()
@@ -346,6 +354,14 @@ for m in "${MODELS_LIST[@]}"; do
       FAILS+=("$m ($pf)")
     fi
   done
+  if [[ "$SKIP_ACCURACY" != "1" ]]; then
+    ACC_ARGS=(--model "$m")
+    [[ -n "$NOTE_OVERRIDE" ]] && ACC_ARGS+=(--note "$NOTE_OVERRIDE")
+    echo "accuracy: $m" >&2
+    if ! ./accuracy.sh "${ACC_ARGS[@]}"; then
+      FAILS+=("$m (accuracy)")
+    fi
+  fi
 done
 
 if [[ ${#FAILS[@]} -gt 0 ]]; then
@@ -355,4 +371,8 @@ if [[ ${#FAILS[@]} -gt 0 ]]; then
   done
   exit 1
 fi
-echo "ALL $TOTAL BENCHMARK RUNS SUCCEEDED" >&2
+if [[ "$SKIP_ACCURACY" != "1" ]]; then
+  echo "ALL $TOTAL THROUGHPUT + ${#MODELS_LIST[@]} ACCURACY RUNS SUCCEEDED" >&2
+else
+  echo "ALL $TOTAL BENCHMARK RUNS SUCCEEDED" >&2
+fi

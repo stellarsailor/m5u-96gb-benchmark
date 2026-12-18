@@ -27,15 +27,17 @@ oMLX updates constantly and the models I keep on disk keep evolving. Every time 
 # 1. Snapshot oMLX version, MLX stack, global settings, and installed models (+ optional diary note)
 ./track.sh --note "Upgraded oMLX and added new quantizations"
 
-# 2. Benchmark all installed chat/VLM models (defaults: profiles/baseline.json + profiles/novel-ko.json)
+# 2. Benchmark all installed chat/VLM models
+#    Default presets: baseline (1k/4k/32k) + novel-ko (4k) + long-ctx (64k/128k),
+#    then accuracy (kmmlu:50,gsm8k:50, batch 8) for every selected model.
 ./bench.sh --all
 
-# 3. Benchmark a single model or custom preset
+# 3. Benchmark a single model or custom preset (throughput only: add --skip-accuracy)
 ./bench.sh --model Qwen3.8-Flash-Next-oQ4e-mtp
-./bench.sh --model Qwen3.8-Flash-Next-oQ4e-mtp --profile profiles/long-ctx.json
-./bench.sh --model Qwen4-35B-A3B-oQ8e-mtp --profile profiles/batch.json --note "concurrency check"
+./bench.sh --model Qwen3.8-Flash-Next-oQ4e-mtp --profile profiles/batch.json --note "concurrency check"
+./bench.sh --model NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp --skip-accuracy
 
-# 4. Run accuracy benchmarks (e.g. comparing quantizations)
+# 4. Run accuracy benchmarks standalone (custom sample sizes / thinking / full datasets)
 ./accuracy.sh --model Qwen4-35B-A3B-oQ6e-mtp --benchmarks kmmlu:50,gsm8k:50 --batch-size 8
 
 # 5. Regenerate all EN/KO/JA markdown reports from results.jsonl
@@ -49,4 +51,4 @@ The API key is consumed strictly inside the Studio shell and never lands in this
 ## Recording routine
 
 - After an oMLX upgrade or model add/remove: run `./track.sh --note "..."`
-- After an oMLX upgrade or major model/setting change: run `./bench.sh --all`, review [results/latest.md](results/latest.md) and [results/diff.md](results/diff.md), then commit
+- After an oMLX upgrade or major model/setting change: run `./bench.sh --all` (throughput baseline + novel-ko + long-ctx, then accuracy), review [results/latest.md](results/latest.md), [results/diff.md](results/diff.md), and [results/accuracy.md](results/accuracy.md), then commit
