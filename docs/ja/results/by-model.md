@@ -17,6 +17,17 @@
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 4257.4 | 138.0 | 7696.7 | 7.30 | 20.7 | 22.1 | 97/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 4525.0 | 81.5 | 905.2 | 12.37 | 19.9 | 21.1 | 92/100% | 0 | MTP | Korean context scenario (4k); oMLX 0.8.6 full re-benchmark |
 
+## `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`
+
+- quant: `oQ4e-mtp` · size: `57.1 GB` · ctx: `1M`
+
+| date | version | profile | prompt | batch | PP tok/s | TG tok/s | TTFT ms | TPOT ms | peak GB | phys GB | GPU% | therm | flags | notes |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2026-12-18 | 0.8.6 | code_python | 1024 | 1 | 3634.1 | 116.5 | 281.8 | 8.65 | 56.5 | 57.6 | 91/95% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 NemoChonk baseline |
+| 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 4666.6 | 129.7 | 877.7 | 7.77 | 57.8 | 60.8 | 94/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 NemoChonk baseline |
+| 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 4970.9 | 134.7 | 6591.9 | 7.48 | 58.1 | 61.1 | 82/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 NemoChonk baseline |
+| 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 4716.2 | 85.8 | 868.5 | 11.75 | 57.9 | 61.3 | 92/100% | 0 | MTP | Korean context scenario (4k); oMLX 0.8.6 NemoChonk baseline |
+
 ## `Qwen3.6-35B-A3B-oQ8e-mtp`
 
 - quant: `oQ8e-mtp` · size: `37.8 GB` · ctx: `256k`

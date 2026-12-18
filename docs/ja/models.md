@@ -9,6 +9,7 @@
 | model | engine | quant | size GB | ctx | flags | role | note |
 |---|---|---|---:|---:|---|---|---|
 | `Inkling-2-Mini-oQ4e-mtp` | vlm | oQ4e-mtp | 16.5 | 1M | MTP | compact / 1M-ctx | コンパクトな1Mコンテキストモデル（ピーク約20GB）。安定したコード生成速度（約127〜138 TG） |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | vlm | oQ4e-mtp | 57.1 | 1M | MTP | - |  |
 | `Qwen3.6-35B-A3B-oQ8e-mtp` | vlm | oQ8e-mtp | 37.8 | 256k | MTP | moe-35b / speed-king | RAM完全常駐（PLE-SSDなし）。全モデル中最速のPP（約8855）とTG（約215〜335） |
 | `Qwen3.8-27B-oQ8e-mtp` | vlm | oQ8e-mtp | 29.3 | 256k | MTP, A8 | default / dense-27b | 現在のoMLXデフォルトDense 27B。A8プリフィルにより非A8版よりPPが約11%高速 |
 | `Qwen3.8-Flash-Next-oQ4e-mtp` | vlm | oQ4e-mtp | 105.3 | 192k | MTP, PLE-SSD, A8 | flagship / heavy | 主力大型モデル。PLE-SSD強制オフロードにより105GBモデルを約75GBピークRAM・約130 TGで動作 |

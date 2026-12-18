@@ -9,6 +9,7 @@
 | model | engine | quant | size GB | ctx | flags | role | note |
 |---|---|---|---:|---:|---|---|---|
 | `Inkling-2-Mini-oQ4e-mtp` | vlm | oQ4e-mtp | 16.5 | 1M | MTP | compact / 1M-ctx | 컴팩트 1M 컨텍스트 모델(~20GB 피크); 준수한 코드 처리량(~127~138 TG) |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | vlm | oQ4e-mtp | 57.1 | 1M | MTP | - |  |
 | `Qwen3.6-35B-A3B-oQ8e-mtp` | vlm | oQ8e-mtp | 37.8 | 256k | MTP | moe-35b / speed-king | RAM 완전 상주(PLE-SSD 미사용); 전체 모델 중 최고 PP(~8855) 및 TG(~215~335) |
 | `Qwen3.8-27B-oQ8e-mtp` | vlm | oQ8e-mtp | 29.3 | 256k | MTP, A8 | default / dense-27b | 현재 oMLX 기본 Dense 27B 모델; A8 프리필로 비활성 변형 대비 PP 약 11% 향상 |
 | `Qwen3.8-Flash-Next-oQ4e-mtp` | vlm | oQ4e-mtp | 105.3 | 192k | MTP, PLE-SSD, A8 | flagship / heavy | 주력 대형 모델; PLE-SSD 강제 오프로드로 105GB 모델을 ~75GB 피크 RAM에서 ~130 TG로 구동 |

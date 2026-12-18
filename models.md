@@ -9,6 +9,7 @@ Snapshot as of **2026-12-18** · oMLX `0.8.6` · default: `Qwen3.8-27B-oQ8e-mtp`
 | model | engine | quant | size GB | ctx | flags | role | note |
 |---|---|---|---:|---:|---|---|---|
 | `Inkling-2-Mini-oQ4e-mtp` | vlm | oQ4e-mtp | 16.5 | 1M | MTP | compact / 1M-ctx | Compact 1M-context model (~20GB peak); solid code throughput (~127-138 TG) |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | vlm | oQ4e-mtp | 57.1 | 1M | MTP | - |  |
 | `Qwen3.6-35B-A3B-oQ8e-mtp` | vlm | oQ8e-mtp | 37.8 | 256k | MTP | moe-35b / speed-king | Fully RAM-resident (no PLE-SSD); fastest overall PP (~8855) and TG (~215-335) |
 | `Qwen3.8-27B-oQ8e-mtp` | vlm | oQ8e-mtp | 29.3 | 256k | MTP, A8 | default / dense-27b | Current oMLX default dense 27B; A8 prefill gives ~11% faster PP than non-A8 variant |
 | `Qwen3.8-Flash-Next-oQ4e-mtp` | vlm | oQ4e-mtp | 105.3 | 192k | MTP, PLE-SSD, A8 | flagship / heavy | Primary large model; forced PLE-SSD offload keeps 105GB model at ~75GB peak RAM (~130 TG) |
