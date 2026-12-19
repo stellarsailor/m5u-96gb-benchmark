@@ -22,6 +22,27 @@ This repository evaluates candidate local models on a single 96 GB Mac Studio an
 
 Role conclusions are kept in the model notes, `results/flash-next-oq4e-vs-oq4h.md`, and the generated reports. Items listed under Planned are not yet measured.
 
+## Mac Studio 96 GB buyer notes
+
+This section summarizes measured behavior that matters when sizing a Mac Studio. All numbers come from this repository's oMLX 0.8.6 runs on a Mac Studio M5 Ultra with 96 GB unified memory.
+
+| Workload example | Weights | Measured peak RAM | Context tested | Throughput PP / TG (tok/s) |
+|---|---:|---:|---|---|
+| NemoChonk 95B-A7B (oQ4e, 1M ctx) | 57.1 GB | 56.5–59.3 GB | 1k–128k | 3,634–4,971 / 117–164 |
+| Qwen3.8-Flash-Next (oQ4e, 192k ctx, PLE SSD offload) | 105.3 GB | 71.9–77.7 GB | 1k–128k | 1,985–5,200 / 102–155 |
+| Qwen4-35B-A3B (oQ8e, PLE SSD offload) | 60.7 GB | 39.7 GB | 1k–32k | 1,770–7,003 / 124–223 |
+| Qwen3.6-35B-A3B (oQ8e, RAM resident) | 37.8 GB | 38.6 GB | 1k–32k | 1,370–6,867 / 215–302 |
+
+Practical findings for a 96 GB buyer:
+
+- **One large model at a time works well.** A 57 GB model runs at 128k context with about 59 GB peak RAM; a 105 GB model runs through PLE SSD offload at about 72–78 GB peak RAM and 128k context.
+- **Two large models do not co-reside.** NemoChonk (57 GB) + Qwen4-35B (60.7 GB) would need about 118 GB of weights alone. Use one large model as an exclusive slot and keep only small models resident alongside it.
+- **The practical memory ceiling is around 87 GB, not 96 GB.** The wired GPU limit is 91.2 GiB and oMLX's aggressive prefill guard rejected a Flash-Next oQ4h 128k request at 87.65 GB required versus 87.34 GB allowed (0.31 GB over). Flash-Next oQ4e passes 128k at 77.7 GB peak.
+- **Long context has a real cost.** The 1M context allowance on NemoChonk is configured but full 1M prefill has not been measured; Flash-Next is capped at 192k on this machine.
+- **Not measured here:** 64 GB / 128 GB / 256 GB configurations, sustained power and acoustics, image-input quality, agent tool use, and embedding/reranker workloads. Treat those as open questions rather than buying evidence.
+
+**Bottom line:** 96 GB is a good fit for running one 105 GB-class model with SSD offload or one 57 GB model with long context. If the plan requires multiple large models resident simultaneously or aggressive context beyond 128–192k on the largest models, 96 GB is a practical ceiling; verify larger configurations before buying.
+
 ## What is recorded
 
 | File | Content |

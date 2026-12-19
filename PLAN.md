@@ -79,3 +79,4 @@ Use `--skip-accuracy` for throughput-only runs.
 - [ ] Vision: external VLM image QA / OCR / document suite
 - [ ] File classification / embedding: labeled local file-classification and retrieval test set
 - [ ] Write role recommendations (coding, chat, agent, vision, classification) in `model_notes.json` and comparison pages
+- [x] Buyer-oriented hardware summary in README (measured 96GB workload envelope and limits)
