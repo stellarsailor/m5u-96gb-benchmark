@@ -2,13 +2,14 @@
 
 # 導入済みモデル一覧
 
-**2026-12-18** 時点スナップショット · oMLX `0.8.6` · デフォルト: `Qwen3.8-27B-oQ8e-mtp`
+**2026-12-19** 時点スナップショット · oMLX `0.8.7` · デフォルト: `Qwen3.8-27B-oQ8e-mtp`
 
 > 役割や使用感メモは `model_notes.json`（`en`/`ko`/`ja`）を編集すると `track.sh` が自動で反映します。
 
 | model | engine | quant | size GB | ctx | flags | role | note |
 |---|---|---|---:|---:|---|---|---|
 | `Inkling-2-Mini-oQ4e-mtp` | vlm | oQ4e-mtp | 16.5 | 1M | MTP | compact / 1M-ctx | コンパクトな1Mコンテキストモデル（ピーク約20GB）。安定したコード生成速度（約127〜138 TG） |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` | vlm | 4bit | 19.1 | 1M | no-MTP | - |  |
 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | vlm | oQ4e-mtp | 57.1 | 1M | MTP | moe-95b / long-ctx | Mistral 5 Nanoプレビュー（総95B/アクティブ6.7B）。1Mコンテキスト、重み約57GB、4k TG約130 tok/s。推論予算16384、reasoning effort high |
 | `Qwen3.6-35B-A3B-oQ8e-mtp` | vlm | oQ8e-mtp | 37.8 | 256k | MTP | moe-35b / speed-king | RAM完全常駐（PLE-SSDなし）。全モデル中最速のPP（約8855）とTG（約215〜335） |
 | `Qwen3.8-27B-oQ8e-mtp` | vlm | oQ8e-mtp | 29.3 | 256k | MTP, A8 | default / dense-27b | 現在のoMLXデフォルトDense 27B。A8プリフィルにより非A8版よりPPが約11%高速 |

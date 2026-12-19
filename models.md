@@ -2,13 +2,14 @@
 
 # Installed Models
 
-Snapshot as of **2026-12-18** · oMLX `0.8.6` · default: `Qwen3.8-27B-oQ8e-mtp`
+Snapshot as of **2026-12-19** · oMLX `0.8.7` · default: `Qwen3.8-27B-oQ8e-mtp`
 
 > Edit qualitative roles/impressions in `model_notes.json` (`en`/`ko`/`ja`); `track.sh` merges them here automatically.
 
 | model | engine | quant | size GB | ctx | flags | role | note |
 |---|---|---|---:|---:|---|---|---|
 | `Inkling-2-Mini-oQ4e-mtp` | vlm | oQ4e-mtp | 16.5 | 1M | MTP | compact / 1M-ctx | Compact 1M-context model (~20GB peak); solid code throughput (~127-138 TG) |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` | vlm | 4bit | 19.1 | 1M | no-MTP | - |  |
 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | vlm | oQ4e-mtp | 57.1 | 1M | MTP | moe-95b / long-ctx | Mistral 5 Nano preview (95B total / 6.7B active); 1M context, ~57GB weights, 4k TG ~130 tok/s; thinking budget 16384, reasoning effort high |
 | `Qwen3.6-35B-A3B-oQ8e-mtp` | vlm | oQ8e-mtp | 37.8 | 256k | MTP | moe-35b / speed-king | Fully RAM-resident (no PLE-SSD); fastest overall PP (~8855) and TG (~215-335) |
 | `Qwen3.8-27B-oQ8e-mtp` | vlm | oQ8e-mtp | 29.3 | 256k | MTP, A8 | default / dense-27b | Current oMLX default dense 27B; A8 prefill gives ~11% faster PP than non-A8 variant |

@@ -16,6 +16,29 @@
 | 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 3406.8 | 131.2 | 1202.3 | 7.68 | 19.7 | 20.9 | 67/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 4257.4 | 138.0 | 7696.7 | 7.30 | 20.7 | 22.1 | 97/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 4525.0 | 81.5 | 905.2 | 12.37 | 19.9 | 21.1 | 92/100% | 0 | MTP | Korean context scenario (4k); oMLX 0.8.6 full re-benchmark |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 3612.4 | 95.0 | 283.5 | 10.61 | 18.2 | 18.9 | 95/100% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 4606.9 | 128.3 | 889.1 | 7.86 | 19.7 | 20.5 | 98/100% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 4233.6 | 123.8 | 7740.0 | 8.14 | 20.7 | 22.1 | 97/100% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 4534.1 | 86.3 | 903.4 | 11.68 | 19.9 | 21.1 | 76/100% | 0 | MTP | Korean context scenario (4k) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 1024 | 1 | 3572.9 | 107.5 | 286.6 | 9.38 | 18.2 | 19.3 | 43/87% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 4096 | 1 | 4580.5 | 123.6 | 894.2 | 8.16 | 19.7 | 20.4 | 88/100% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 32768 | 1 | 4235.6 | 112.7 | 7736.3 | 8.94 | 20.7 | 22.1 | 98/100% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | novel_ko | 4096 | 1 | 4568.0 | 76.6 | 896.7 | 13.16 | 19.9 | 21.1 | 92/100% | 0 | MTP | Korean context scenario (4k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+
+## `Muse-Glimmer-1.5-30B-MLX-4bit`
+
+- quant: `4bit` · size: `19.1 GB` · ctx: `1M`
+
+| date | version | profile | prompt | batch | PP tok/s | TG tok/s | TTFT ms | TPOT ms | peak GB | phys GB | GPU% | therm | flags | notes |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 1663.2 | 58.0 | 615.7 | 17.38 | 15.2 | 15.8 | 99/100% | 0 | no-MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 1654.3 | 57.5 | 2475.9 | 17.54 | 15.5 | 16.1 | 59/100% | 0 | no-MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 1709.9 | 54.0 | 19163.8 | 18.65 | 15.8 | 16.5 | 78/100% | 0 | no-MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 1818.0 | 57.3 | 2253.0 | 17.59 | 15.5 | 16.1 | 100/100% | 0 | no-MTP | Korean context scenario (4k) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 1024 | 1 | 1708.0 | 57.9 | 599.5 | 17.41 | 15.2 | 15.8 | 98/100% | 0 | no-MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 4096 | 1 | 1836.6 | 57.1 | 2230.2 | 17.66 | 15.5 | 16.2 | 100/100% | 0 | no-MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 32768 | 1 | 1721.0 | 54.0 | 19040.4 | 18.68 | 15.8 | 16.5 | 81/100% | 0 | no-MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | novel_ko | 4096 | 1 | 1817.3 | 57.2 | 2253.9 | 17.62 | 15.5 | 16.2 | 99/100% | 0 | no-MTP | Korean context scenario (4k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
 
 ## `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`
 
@@ -29,6 +52,10 @@
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 4716.2 | 85.8 | 868.5 | 11.75 | 57.9 | 61.3 | 92/100% | 0 | MTP | Korean context scenario (4k); oMLX 0.8.6 NemoChonk baseline |
 | 2026-12-18 | 0.8.6 | code_python | 65536 | 1 | 4903.2 | 145.7 | 13365.9 | 6.92 | 58.6 | 62.1 | 94/100% | 0 | MTP | long-context sweep (64k/128k); oMLX 0.8.6 NemoChonk long-context + accuracy |
 | 2026-12-18 | 0.8.6 | code_python | 131072 | 1 | 4723.5 | 164.4 | 27748.9 | 6.13 | 59.3 | 63.0 | 92/100% | 0 | MTP | long-context sweep (64k/128k); oMLX 0.8.6 NemoChonk long-context + accuracy |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 3536.1 | 122.9 | 289.6 | 8.20 | 56.5 | 57.6 | 91/97% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 4571.1 | 133.2 | 896.1 | 7.57 | 57.8 | 58.5 | 95/99% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 4623.8 | 144.2 | 7086.8 | 6.99 | 57.9 | 59.5 | 96/100% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 4640.1 | 111.4 | 882.7 | 9.05 | 57.9 | 58.7 | 92/100% | 0 | MTP | Korean context scenario (4k) |
 
 ## `Qwen3.6-35B-A3B-oQ8e-mtp`
 
@@ -44,6 +71,17 @@
 | 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 4050.8 | 214.5 | 1011.1 | 4.70 | 38.0 | 38.5 | 47/97% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 6867.3 | 301.9 | 4771.6 | 3.34 | 38.6 | 39.8 | 87/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 9234.0 | 237.4 | 443.6 | 4.25 | 38.1 | 38.5 | 79/96% | 0 | MTP | Korean context scenario (4k); oMLX 0.8.6 full re-benchmark |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 6311.7 | 275.6 | 162.2 | 3.66 | 37.4 | 37.6 | 62/63% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 9179.0 | 231.3 | 446.2 | 4.36 | 38.0 | 39.2 | 72/97% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 6833.0 | 322.6 | 4795.6 | 3.12 | 38.6 | 39.8 | 90/100% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 9125.0 | 203.0 | 448.9 | 4.96 | 38.1 | 38.5 | 76/91% | 0 | MTP | Korean context scenario (4k) |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 6659.5 | 256.1 | 153.8 | 3.94 | 37.4 | 37.8 | 60/69% | 0 | MTP | baseline code scenario (1k/4k/32k); repro check: 1k prefill 0.8.7 |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 9362.9 | 210.8 | 437.5 | 4.78 | 38.0 | 39.3 | 70/97% | 0 | MTP | baseline code scenario (1k/4k/32k); repro check: 1k prefill 0.8.7 |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 6846.9 | 330.7 | 4785.8 | 3.05 | 38.6 | 40.0 | 94/100% | 0 | MTP | baseline code scenario (1k/4k/32k); repro check: 1k prefill 0.8.7 |
+| 2026-12-19 | 0.8.6rc2 | code_python | 1024 | 1 | 6514.2 | 271.4 | 157.2 | 3.71 | 37.4 | 37.5 | 60/79% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 4096 | 1 | 9372.4 | 242.4 | 437.0 | 4.16 | 38.0 | 39.1 | 67/97% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 32768 | 1 | 6836.6 | 306.3 | 4793.0 | 3.29 | 38.6 | 39.8 | 90/100% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | novel_ko | 4096 | 1 | 8997.5 | 167.7 | 455.2 | 6.01 | 38.1 | 38.4 | 66/91% | 0 | MTP | Korean context scenario (4k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
 
 ## `Qwen3.8-27B-oQ8e-mtp`
 
@@ -61,6 +99,14 @@
 | 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 1980.1 | 68.5 | 2068.6 | 14.70 | 31.3 | 32.6 | 94/100% | 0 | MTP, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 1698.0 | 129.8 | 19298.5 | 7.76 | 33.2 | 34.8 | 98/100% | 0 | MTP, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 1961.0 | 54.9 | 2088.7 | 18.36 | 31.5 | 32.6 | 94/100% | 0 | MTP, A8 | Korean context scenario (4k); oMLX 0.8.6 full re-benchmark |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 1856.3 | 83.3 | 551.6 | 12.09 | 30.2 | 31.2 | 90/100% | 0 | MTP, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 1985.3 | 78.9 | 2063.1 | 12.77 | 31.3 | 32.5 | 96/100% | 0 | MTP, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 1698.6 | 138.7 | 19291.5 | 7.27 | 33.2 | 34.6 | 99/100% | 0 | MTP, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 1957.7 | 57.0 | 2092.2 | 17.67 | 31.5 | 32.6 | 94/100% | 0 | MTP, A8 | Korean context scenario (4k) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 1024 | 1 | 1865.2 | 71.2 | 549.0 | 14.15 | 30.2 | 31.2 | 82/100% | 0 | MTP, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 4096 | 1 | 1982.7 | 72.6 | 2065.9 | 13.89 | 31.3 | 32.4 | 94/100% | 0 | MTP, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 32768 | 1 | 1700.5 | 133.6 | 19269.1 | 7.55 | 33.2 | 34.7 | 99/100% | 0 | MTP, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | novel_ko | 4096 | 1 | 1960.4 | 56.6 | 2089.3 | 17.80 | 31.5 | 32.5 | 95/100% | 0 | MTP, A8 | Korean context scenario (4k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
 
 ## `Qwen3.8-Flash-Next-oQ4e-mtp`
 
@@ -84,6 +130,14 @@
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 2763.9 | 103.7 | 1482.0 | 9.72 | 72.4 | 74.9 | 76/100% | 0 | MTP, PLE-SSD, A8 | Korean context scenario (4k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
 | 2026-12-18 | 0.8.6 | code_python | 65536 | 1 | 5114.8 | 123.5 | 12812.9 | 8.16 | 75.7 | 79.6 | 84/100% | 0 | MTP, PLE-SSD, A8 | long-context sweep (64k/128k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
 | 2026-12-18 | 0.8.6 | code_python | 131072 | 1 | 5199.5 | 102.4 | 25208.4 | 9.84 | 77.7 | 82.0 | 91/100% | 0 | MTP, PLE-SSD, A8 | long-context sweep (64k/128k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 1999.6 | 162.8 | 512.1 | 6.19 | 71.9 | 72.3 | 79/95% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 3373.0 | 126.7 | 1214.3 | 7.96 | 72.3 | 73.7 | 78/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 5117.9 | 139.1 | 6402.6 | 7.25 | 74.7 | 77.4 | 94/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 2830.2 | 105.7 | 1447.3 | 9.53 | 72.4 | 73.8 | 72/100% | 0 | MTP, PLE-SSD, A8 | Korean context scenario (4k) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 1024 | 1 | 2011.3 | 141.5 | 509.1 | 7.12 | 71.9 | 72.3 | 82/95% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 4096 | 1 | 3392.5 | 136.8 | 1207.4 | 7.37 | 72.3 | 73.7 | 88/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 32768 | 1 | 5129.9 | 138.1 | 6387.6 | 7.30 | 74.7 | 77.3 | 93/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | novel_ko | 4096 | 1 | 2765.1 | 102.1 | 1481.3 | 9.87 | 72.1 | 73.6 | 75/100% | 0 | MTP, PLE-SSD, A8 | Korean context scenario (4k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
 
 ## `Qwen3.8-Flash-Next-oQ4h-mtp`
 
@@ -96,6 +150,14 @@
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 4166.2 | 125.5 | 7865.3 | 8.03 | 75.7 | 79.6 | 98/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison (clean rerun) |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 2694.5 | 87.7 | 1520.1 | 11.50 | 73.2 | 76.0 | 86/100% | 0 | MTP, PLE-SSD | Korean context scenario (4k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison (clean rerun) |
 | 2026-12-18 | 0.8.6 | code_python | 65536 | 1 | 4171.1 | 113.9 | 15711.8 | 8.85 | 76.8 | 80.9 | 97/100% | 0 | MTP, PLE-SSD | long-context 64k only (128k blocked by prefill memory guard on oQ4h); Flash-Next oQ4h long-ctx 64k (128k exceeds prefill guard) |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 1819.6 | 128.1 | 562.7 | 7.87 | 72.9 | 74.1 | 72/97% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 3083.7 | 114.7 | 1328.3 | 8.79 | 73.1 | 74.8 | 82/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 4147.1 | 122.7 | 7901.4 | 8.22 | 75.7 | 78.6 | 95/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 2598.1 | 120.7 | 1576.5 | 8.35 | 73.2 | 74.9 | 82/100% | 0 | MTP, PLE-SSD | Korean context scenario (4k) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 1024 | 1 | 860.4 | 134.3 | 1190.2 | 7.50 | 72.9 | 73.9 | 75/93% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 4096 | 1 | 3066.6 | 118.6 | 1335.7 | 8.50 | 73.1 | 74.8 | 91/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 32768 | 1 | 3743.7 | 117.8 | 8752.8 | 8.56 | 75.7 | 78.4 | 92/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | novel_ko | 4096 | 1 | 2566.3 | 129.0 | 1596.1 | 7.82 | 73.2 | 75.0 | 79/100% | 0 | MTP, PLE-SSD | Korean context scenario (4k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
 
 ## `Qwen4-35B-A3B-oQ4e-mtp`
 
@@ -145,6 +207,14 @@
 | 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 5168.1 | 163.5 | 792.6 | 6.16 | 37.9 | 38.9 | 73/96% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 7003.3 | 223.1 | 4678.9 | 4.52 | 39.7 | 41.4 | 74/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 4396.0 | 124.0 | 931.8 | 8.13 | 37.9 | 39.1 | 65/94% | 0 | MTP, PLE-SSD, A8 | Korean context scenario (4k); oMLX 0.8.6 full re-benchmark |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 2858.8 | 194.2 | 358.2 | 5.19 | 37.6 | 38.4 | 65/75% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 5203.6 | 172.4 | 787.1 | 5.85 | 37.9 | 38.6 | 81/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 8474.2 | 230.7 | 3866.8 | 4.37 | 39.7 | 41.2 | 92/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 4688.8 | 125.1 | 873.6 | 8.06 | 37.9 | 39.2 | 66/96% | 0 | MTP, PLE-SSD, A8 | Korean context scenario (4k) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 1024 | 1 | 2848.0 | 177.1 | 359.5 | 5.69 | 37.6 | 38.5 | 66/81% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 4096 | 1 | 5148.5 | 188.2 | 795.6 | 5.35 | 37.9 | 39.0 | 80/96% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 32768 | 1 | 8444.6 | 239.1 | 3880.3 | 4.22 | 39.7 | 41.3 | 89/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | novel_ko | 4096 | 1 | 4632.0 | 171.2 | 884.3 | 5.89 | 37.9 | 39.2 | 74/96% | 0 | MTP, PLE-SSD, A8 | Korean context scenario (4k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
 
 ## `gemma-4-26B-A4B-it-oQ8e-mtp`
 
@@ -160,3 +230,11 @@
 | 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 4915.5 | 94.1 | 833.3 | 10.71 | 28.5 | 30.0 | 79/98% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 6381.7 | 113.5 | 5134.7 | 8.88 | 29.1 | 30.5 | 95/100% | 0 | MTP | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 7847.3 | 106.2 | 522.0 | 9.49 | 28.4 | 29.0 | 87/97% | 0 | MTP | Korean context scenario (4k); oMLX 0.8.6 full re-benchmark |
+| 2026-12-19 | 0.8.7 | code_python | 1024 | 1 | 6826.8 | 170.9 | 150.0 | 5.90 | 27.7 | 28.9 | 85/88% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 4096 | 1 | 7870.3 | 140.9 | 520.4 | 7.15 | 28.5 | 30.0 | 90/97% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | code_python | 32768 | 1 | 6416.2 | 114.1 | 5107.0 | 8.84 | 29.1 | 30.5 | 77/100% | 0 | MTP | baseline code scenario (1k/4k/32k) |
+| 2026-12-19 | 0.8.7 | novel_ko | 4096 | 1 | 7819.2 | 97.4 | 523.8 | 10.34 | 28.4 | 29.6 | 86/97% | 0 | MTP | Korean context scenario (4k) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 1024 | 1 | 6807.7 | 183.0 | 150.4 | 5.51 | 27.7 | 28.9 | 83/88% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 4096 | 1 | 7836.5 | 104.8 | 522.7 | 9.62 | 28.5 | 30.2 | 90/98% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | code_python | 32768 | 1 | 6395.6 | 120.6 | 5123.5 | 8.36 | 29.1 | 30.6 | 89/100% | 0 | MTP | baseline code scenario (1k/4k/32k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
+| 2026-12-19 | 0.8.6rc2 | novel_ko | 4096 | 1 | 7787.9 | 93.3 | 525.9 | 10.81 | 28.3 | 29.4 | 69/98% | 0 | MTP | Korean context scenario (4k); 0.8.6rc2 downgrade repro check (final 0.8.6 dmg pulled) |
