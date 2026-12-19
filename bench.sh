@@ -243,7 +243,7 @@ safe_id = re.sub(r"[^A-Za-z0-9._-]+", "_", bench_id)
 assert raw.get("status") == "completed", f"unexpected status: {raw.get('status')} ({raw.get('error_message', '')})"
 
 def infer_quant(model_id: str) -> str | None:
-    m = re.search(r"(oQ\d+e?(?:-bf16)?(?:-mtp)?|bf16|fp16|\d+bit|Q\d+_[A-Z0-9_]+)", model_id, re.I)
+    m = re.search(r"(oQ\d+[a-z]?(?:-bf16)?(?:-mtp)?|bf16|fp16|\d+bit|Q\d+_[A-Z0-9_]+)", model_id, re.I)
     return m.group(1) if m else None
 
 quant = scen.get("quant") or infer_quant(scen["model_id"])

@@ -87,7 +87,7 @@
 
 ## `Qwen3.8-Flash-Next-oQ4h-mtp`
 
-- quant: `oQ4` · size: `105.2 GB` · ctx: `192k`
+- quant: `oQ4h-mtp` · size: `105.2 GB` · ctx: `192k`
 
 | date | version | profile | prompt | batch | PP tok/s | TG tok/s | TTFT ms | TPOT ms | peak GB | phys GB | GPU% | therm | flags | notes |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|

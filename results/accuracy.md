@@ -8,7 +8,7 @@
 |---|---|---:|---|---|---|---|---|---|---|
 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | - | **98.0%** (49/50) | - | **90.0%** (45/50) | - | - |
 | `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | MTP, PLE-SSD, A8 | **92.0%** (46/50) | **98.0%** (98/100) | **94.2%** (377/400) | **75.0%** (75/100) | **96.0%** (48/50) | **90.2%** (361/400) |
-| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4 | 105.2 | MTP, PLE-SSD | **92.0%** (46/50) | **96.0%** (96/100) | **94.8%** (379/400) | **74.0%** (74/100) | **94.0%** (47/50) | **89.5%** (358/400) |
+| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4h-mtp | 105.2 | MTP, PLE-SSD | **92.0%** (46/50) | **96.0%** (96/100) | **94.8%** (379/400) | **74.0%** (74/100) | **94.0%** (47/50) | **89.5%** (358/400) |
 
 > Note: Sampled runs (e.g. `n=50`) are intended for coarse quantization comparison; treat small 1–2 question differences as within sampling variance.
 

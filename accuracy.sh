@@ -258,7 +258,7 @@ raw_path = raw_dir / f"acc_{date_str}_{safe_model}_{safe_id}.json"
 raw_path.write_text(json.dumps({"date": date_str, "timestamp": ts_str, **env_out}, indent=2, ensure_ascii=False) + "\n")
 
 def infer_quant(model_id: str) -> str | None:
-    m = re.search(r"(oQ\d+e?(?:-bf16)?(?:-mtp)?|bf16|fp16|\d+bit|Q\d+_[A-Z0-9_]+)", model_id, re.I)
+    m = re.search(r"(oQ\d+[a-z]?(?:-bf16)?(?:-mtp)?|bf16|fp16|\d+bit|Q\d+_[A-Z0-9_]+)", model_id, re.I)
     return m.group(1) if m else None
 
 quant = infer_quant(req["model_id"])

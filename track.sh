@@ -155,7 +155,7 @@ if history_path.exists():
     existing_rows = [json.loads(l) for l in history_path.read_text().splitlines() if l.strip()]
 
 def infer_quant(model_id: str) -> str:
-    m = re.search(r"(oQ\d+e?(?:-bf16)?(?:-mtp)?|bf16|fp16|\d+bit|Q\d+_[A-Z0-9_]+)", model_id, re.I)
+    m = re.search(r"(oQ\d+[a-z]?(?:-bf16)?(?:-mtp)?|bf16|fp16|\d+bit|Q\d+_[A-Z0-9_]+)", model_id, re.I)
     return m.group(1) if m else "-"
 
 def fmt_ctx(ctx) -> str:
