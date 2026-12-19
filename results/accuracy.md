@@ -4,11 +4,14 @@
 
 ## Summary — oMLX 0.8.6
 
-| model | quant | size GB | flags | arc_challenge | gsm8k | hellaswag | kmmlu | truthfulqa | winogrande |
-|---|---|---:|---|---|---|---|---|---|---|
-| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | - | **98.0%** (49/50) | - | **90.0%** (45/50) | - | - |
-| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | MTP, PLE-SSD, A8 | **92.0%** (46/50) | **98.0%** (98/100) | **94.2%** (377/400) | **75.0%** (75/100) | **96.0%** (48/50) | **90.2%** (361/400) |
-| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4h-mtp | 105.2 | MTP, PLE-SSD | **92.0%** (46/50) | **96.0%** (96/100) | **94.8%** (379/400) | **74.0%** (74/100) | **94.0%** (47/50) | **89.5%** (358/400) |
+| model | quant | size GB | flags | arc_challenge | gsm8k | hellaswag | kmmlu | livecodebench | truthfulqa | winogrande |
+|---|---|---:|---|---|---|---|---|---|---|---|
+| `Inkling-2-Mini-oQ4e-mtp` | oQ4e-mtp | 16.5 | MTP | - | - | - | - | **73.0%** (73/100) | - | - |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | - | **98.0%** (49/50) | - | **90.0%** (45/50) | **87.0%** (87/100) | - | - |
+| `Qwen3.8-27B-oQ8e-mtp` | oQ8e-mtp | 29.3 | MTP, A8 | - | - | - | - | **85.0%** (85/100) | - | - |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | MTP, PLE-SSD, A8 | **92.0%** (46/50) | **98.0%** (98/100) | **94.2%** (377/400) | **75.0%** (75/100) | **86.0%** (86/100) | **96.0%** (48/50) | **90.2%** (361/400) |
+| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4h-mtp | 105.2 | MTP, PLE-SSD | **92.0%** (46/50) | **96.0%** (96/100) | **94.8%** (379/400) | **74.0%** (74/100) | **89.0%** (89/100) | **94.0%** (47/50) | **89.5%** (358/400) |
+| `Qwen4-35B-A3B-oQ8e-mtp` | oQ8e-mtp | 60.7 | MTP, PLE-SSD, A8 | - | - | - | - | **63.0%** (63/100) | - | - |
 
 > Note: Sampled runs (e.g. `n=50`) are intended for coarse quantization comparison; treat small 1–2 question differences as within sampling variance.
 
@@ -48,3 +51,9 @@
 | 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4h-mtp` | gsm8k | 96.0% | 96.0% | 96/100 | 0 | 324.6 | 8 | on | deterministic | thinking accuracy test oQ4e vs oQ4h (kmmlu:100,gsm8k:100,arc_challenge:50,truthfulqa:50, thinking=on) |
 | 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4h-mtp` | kmmlu | 74.0% | 79.1% | 74/100 | 9 | 1175.2 | 8 | on | deterministic | thinking accuracy test oQ4e vs oQ4h (kmmlu:100,gsm8k:100,arc_challenge:50,truthfulqa:50, thinking=on) |
 | 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4h-mtp` | truthfulqa | 94.0% | 95.9% | 47/50 | 1 | 209.3 | 8 | on | deterministic | thinking accuracy test oQ4e vs oQ4h (kmmlu:100,gsm8k:100,arc_challenge:50,truthfulqa:50, thinking=on) |
+| 2026-12-19 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | livecodebench | 86.0% | 87.8% | 86/100 | 2 | 947.5 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
+| 2026-12-19 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4h-mtp` | livecodebench | 89.0% | 89.8% | 89/100 | 2 | 1056.8 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | livecodebench | 87.0% | 91.6% | 87/100 | 5 | 1583.7 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
+| 2026-12-19 | 0.8.6 | `Qwen4-35B-A3B-oQ8e-mtp` | livecodebench | 63.0% | 63.6% | 63/100 | 1 | 342.6 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
+| 2026-12-19 | 0.8.6 | `Qwen3.8-27B-oQ8e-mtp` | livecodebench | 85.0% | 85.9% | 85/100 | 1 | 1691.4 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
+| 2026-12-19 | 0.8.6 | `Inkling-2-Mini-oQ4e-mtp` | livecodebench | 73.0% | 100.0% | 73/100 | 27 | 3472.0 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
