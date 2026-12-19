@@ -71,5 +71,21 @@
       "ko": "음성 TTS 모델; LLM 처리량·정확도 벤치마크 대상에서 자동 제외",
       "ja": "音声TTSモデル。LLMスループット・精度ベンチマーク対象から自動除外"
     }
+  },
+  "NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp": {
+    "role": "moe-95b / long-ctx",
+    "note": {
+      "en": "Mistral 5 Nano preview (95B total / 6.7B active); 1M context, ~57GB weights, 4k TG ~130 tok/s; thinking budget 16384, reasoning effort high",
+      "ko": "Mistral 5 Nano 프리뷰(95B 전체/6.7B 활성); 1M 컨텍스트, 가중치 ~57GB, 4k TG ~130 tok/s; 추론 예산 16384, reasoning effort high",
+      "ja": "Mistral 5 Nanoプレビュー（総95B/アクティブ6.7B）。1Mコンテキスト、重み約57GB、4k TG約130 tok/s。推論予算16384、reasoning effort high"
+    }
+  },
+  "Qwen3.8-Flash-Next-oQ4h-mtp": {
+    "role": "flagship / heavy (oQh)",
+    "note": {
+      "en": "oQh v2 trellis variant of Flash-Next oQ4e; lower KL per model card but ~10-18% slower with no significant accuracy gain; 128k blocked by prefill memory guard",
+      "ko": "Flash-Next oQ4e의 oQh v2 trellis 변형; 모델 카드상 KL은 약간 낮지만 벤치마크에서 10~18% 느리고 정확도 유의미한 향상 없음; 128k는 프리필 메모리 가드에 막힘",
+      "ja": "Flash-Next oQ4eのoQh v2 trellis版。モデルカード上のKLはやや低いが、ベンチマークでは10〜18%遅く精度の有意な向上なし。128kはプリフィルメモリガードで拒否"
+    }
   }
 }
