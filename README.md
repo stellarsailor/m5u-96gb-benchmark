@@ -20,6 +20,7 @@ oMLX updates constantly and the models I keep on disk keep evolving. Every time 
 | [results/by-model.md](results/by-model.md) | Per-model chronological time series across versions |
 | [results/diff.md](results/diff.md) | Automated cross-version Δ% comparison (PP / TG / Peak GB) |
 | [results/accuracy.md](results/accuracy.md) | Accuracy benchmark leaderboard & runs (`kmmlu`, `gsm8k`, etc. via `accuracy.sh`) |
+| [results/flash-next-oq4e-vs-oq4h.md](results/flash-next-oq4e-vs-oq4h.md) | Side-by-side comparison: Qwen3.8-Flash-Next oQ4e vs oQ4h (throughput + deep/thinking accuracy) |
 
 ## Usage
 
