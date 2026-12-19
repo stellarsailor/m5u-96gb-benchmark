@@ -380,7 +380,11 @@ def build_latest(tp_rows: list[dict], acc_rows: list[dict], invalid_count: int, 
         suites = []
         acc_models = []
         for r in sorted(ver_acc, key=row_sort_key):
-            acc_latest[(r["model"], r["benchmark"])] = r
+            key = (r["model"], r["benchmark"])
+            prev = acc_latest.get(key)
+            # Prefer the largest sample per model/benchmark (deep over sampled, thinking over small), then latest.
+            if prev is None or (int(r.get("total") or 0), r.get("timestamp", "")) >= (int(prev.get("total") or 0), prev.get("timestamp", "")):
+                acc_latest[key] = r
             if r["benchmark"] not in suites:
                 suites.append(r["benchmark"])
             if r["model"] not in acc_models:

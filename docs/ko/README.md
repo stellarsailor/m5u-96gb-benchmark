@@ -56,6 +56,7 @@ oMLX는 빠르게 업데이트되고 디스크에 유지하는 모델도 계속 
 | [results/diff.md](results/diff.md) | 직전 버전 대비 자동 Δ% 비교표 (PP / TG / Peak GB) |
 | [results/accuracy.md](results/accuracy.md) | 정확도 벤치마크 리더보드 및 전체 실행 이력 (`kmmlu`, `gsm8k` 등, `accuracy.sh`) |
 | [results/flash-next-oq4e-vs-oq4h.md](results/flash-next-oq4e-vs-oq4h.md) | Qwen3.8-Flash-Next oQ4e vs oQ4h 속도·정확도 나란히 비교 |
+| [results/coding-comparison.md](results/coding-comparison.md) | 설치 모델 6종 코딩 평가(LiveCodeBench + 처리량) |
 
 ## 사용법
 

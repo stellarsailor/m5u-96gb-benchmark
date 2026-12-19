@@ -56,6 +56,7 @@ Practical findings for a 96 GB buyer:
 | [results/diff.md](results/diff.md) | Automated cross-version Δ% comparison (PP / TG / Peak GB) |
 | [results/accuracy.md](results/accuracy.md) | Accuracy benchmark leaderboard & runs (`kmmlu`, `gsm8k`, etc. via `accuracy.sh`) |
 | [results/flash-next-oq4e-vs-oq4h.md](results/flash-next-oq4e-vs-oq4h.md) | Side-by-side comparison: Qwen3.8-Flash-Next oQ4e vs oQ4h (throughput + deep/thinking accuracy) |
+| [results/coding-comparison.md](results/coding-comparison.md) | Coding model evaluation across six installed models (LiveCodeBench + throughput) |
 
 ## Usage
 

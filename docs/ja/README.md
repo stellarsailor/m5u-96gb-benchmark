@@ -56,6 +56,7 @@ oMLXは頻繁にアップデートされ、ディスク上のモデル構成も�
 | [results/diff.md](results/diff.md) | 直前バージョンとの自動 Δ% 比較表（PP / TG / Peak GB） |
 | [results/accuracy.md](results/accuracy.md) | 精度ベンチマークのリーダーボードおよび実行履歴（`kmmlu`, `gsm8k` など、`accuracy.sh`） |
 | [results/flash-next-oq4e-vs-oq4h.md](results/flash-next-oq4e-vs-oq4h.md) | Qwen3.8-Flash-Next oQ4e vs oQ4h の速度・精度の比較 |
+| [results/coding-comparison.md](results/coding-comparison.md) | インストール済み6モデルのコーディング評価（LiveCodeBench + スループット） |
 
 ## 使い方
 
