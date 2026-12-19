@@ -7,7 +7,7 @@
 | model | quant | size GB | flags | arc_challenge | gsm8k | hellaswag | kmmlu | livecodebench | truthfulqa | winogrande |
 |---|---|---:|---|---|---|---|---|---|---|---|
 | `Inkling-2-Mini-oQ4e-mtp` | oQ4e-mtp | 16.5 | MTP | - | - | - | - | **73.0%** (73/100) | - | - |
-| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | - | **98.0%** (49/50) | - | **90.0%** (45/50) | **87.0%** (87/100) | - | - |
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | **96.0%** (48/50) | **94.0%** (94/100) | **86.5%** (346/400) | **79.0%** (79/100) | **87.0%** (87/100) | **80.0%** (40/50) | **85.0%** (340/400) |
 | `Qwen3.8-27B-oQ8e-mtp` | oQ8e-mtp | 29.3 | MTP, A8 | - | - | - | - | **85.0%** (85/100) | - | - |
 | `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | MTP, PLE-SSD, A8 | **92.0%** (46/50) | **98.0%** (98/100) | **94.2%** (377/400) | **75.0%** (75/100) | **86.0%** (86/100) | **96.0%** (48/50) | **90.2%** (361/400) |
 | `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4h-mtp | 105.2 | MTP, PLE-SSD | **92.0%** (46/50) | **96.0%** (96/100) | **94.8%** (379/400) | **74.0%** (74/100) | **89.0%** (89/100) | **94.0%** (47/50) | **89.5%** (358/400) |
@@ -57,3 +57,13 @@
 | 2026-12-19 | 0.8.6 | `Qwen4-35B-A3B-oQ8e-mtp` | livecodebench | 63.0% | 63.6% | 63/100 | 1 | 342.6 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
 | 2026-12-19 | 0.8.6 | `Qwen3.8-27B-oQ8e-mtp` | livecodebench | 85.0% | 85.9% | 85/100 | 1 | 1691.4 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
 | 2026-12-19 | 0.8.6 | `Inkling-2-Mini-oQ4e-mtp` | livecodebench | 73.0% | 100.0% | 73/100 | 27 | 3472.0 | 8 | off | deterministic | LiveCodeBench comparison (livecodebench:100, thinking=off) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | kmmlu | 80.0% | 81.9% | 400/500 | 24 | 3509.8 | 8 | on | deterministic | NemoChonk deep accuracy (kmmlu:500, thinking=0 request; Nemo low-effort reasoning) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | gsm8k | 98.0% | 98.0% | 294/300 | 0 | 731.8 | 8 | on | deterministic | NemoChonk deep accuracy (gsm8k:300, thinking=0 request; Nemo low-effort reasoning) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | arc_challenge | 97.0% | 97.0% | 388/400 | 0 | 254.0 | 8 | on | deterministic | NemoChonk deep accuracy (arc_challenge:400, thinking=0 request; Nemo low-effort reasoning) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | hellaswag | 86.5% | 86.7% | 346/400 | 1 | 759.1 | 8 | on | deterministic | NemoChonk deep accuracy (hellaswag:400, thinking=0) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | truthfulqa | 87.0% | 87.2% | 261/300 | 2 | 958.6 | 8 | on | deterministic | NemoChonk deep accuracy (truthfulqa:300, thinking=0) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | winogrande | 85.0% | 85.0% | 340/400 | 1 | 617.4 | 8 | on | deterministic | NemoChonk deep accuracy (winogrande:400, thinking=0) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | kmmlu | 79.0% | 81.5% | 79/100 | 8 | 897.0 | 8 | on | deterministic | NemoChonk deep accuracy (kmmlu:100, thinking=1) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | gsm8k | 94.0% | 95.0% | 94/100 | 1 | 322.8 | 8 | on | deterministic | NemoChonk deep accuracy (gsm8k:100, thinking=1) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | arc_challenge | 96.0% | 96.0% | 48/50 | 0 | 31.0 | 8 | on | deterministic | NemoChonk deep accuracy (arc_challenge:50, thinking=1) |
+| 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | truthfulqa | 80.0% | 80.0% | 40/50 | 0 | 169.4 | 8 | on | deterministic | NemoChonk deep accuracy (truthfulqa:50, thinking=1) |
