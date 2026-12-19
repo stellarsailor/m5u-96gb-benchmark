@@ -7,6 +7,8 @@
 | model | quant | size GB | flags | gsm8k | kmmlu |
 |---|---|---:|---|---|---|
 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | **98.0%** (49/50) | **90.0%** (45/50) |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | MTP, PLE-SSD, A8 | **92.0%** (46/50) | **56.0%** (28/50) |
+| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4 | 105.2 | MTP, PLE-SSD | **94.0%** (47/50) | **50.0%** (25/50) |
 
 > 참고: 샘플링 실행(예: `n=50`)은 양자화 간 큰 경향 비교용이며, 1~2문항 차이는 표본 오차 범위로 해석하세요.
 
@@ -22,3 +24,7 @@
 | 2026-12-18 | 0.8.5 | `Qwen4-35B-A3B-oQ6e-mtp` | kmmlu | 64.0% | 63.8% | 32/50 | 3 | 21.6 | 8 | off | deterministic | Qwen4 quant comparison (oQ4e/oQ6e/oQ8e) |
 | 2026-12-18 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | gsm8k | 98.0% | 98.0% | 49/50 | 1 | 166.4 | 8 | on | deterministic | oMLX 0.8.6 NemoChonk long-context + accuracy |
 | 2026-12-18 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | kmmlu | 90.0% | 89.6% | 45/50 | 2 | 354.5 | 8 | on | deterministic | oMLX 0.8.6 NemoChonk long-context + accuracy |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | gsm8k | 92.0% | 97.9% | 46/50 | 3 | 68.9 | 8 | off | deterministic | oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | kmmlu | 56.0% | 56.2% | 28/50 | 2 | 18.5 | 8 | off | deterministic | oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4h-mtp` | gsm8k | 94.0% | 95.9% | 47/50 | 1 | 83.5 | 8 | off | deterministic | oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4h-mtp` | kmmlu | 50.0% | 59.5% | 25/50 | 0 | 23.6 | 8 | off | deterministic | oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |

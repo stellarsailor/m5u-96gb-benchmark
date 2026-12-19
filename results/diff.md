@@ -2,7 +2,7 @@
 
 # Cross-Version Benchmark Diff
 
-Comparing oMLX **`0.8.5` → `0.8.6`** (32 matched points).
+Comparing oMLX **`0.8.5` → `0.8.6`** (34 matched points).
 
 | model | profile | prompt | batch | PP (0.8.5 → 0.8.6) | PP Δ% | TG (0.8.5 → 0.8.6) | TG Δ% | Peak GB Δ |
 |---|---|---:|---:|---|---:|---|---:|---:|
@@ -18,10 +18,12 @@ Comparing oMLX **`0.8.5` → `0.8.6`** (32 matched points).
 | `Qwen3.8-27B-oQ8e-mtp` | code_python | 4096 | 1 | 1947.2 → 1980.1 | +1.7% | 68.1 → 68.5 | +0.6% | +0.4 |
 | `Qwen3.8-27B-oQ8e-mtp` | code_python | 32768 | 1 | 1683.1 → 1698.0 | +0.9% | 130.6 → 129.8 | -0.6% | +0.4 |
 | `Qwen3.8-27B-oQ8e-mtp` | novel_ko | 4096 | 1 | 1926.7 → 1961.0 | +1.8% | 51.4 → 54.9 | +6.8% | +0.5 |
-| `Qwen3.8-Flash-Next-oQ4e-mtp` | code_python | 1024 | 1 | 1041.3 → 2006.5 | +92.7% | 131.9 → 148.5 | +12.6% | +0.2 |
-| `Qwen3.8-Flash-Next-oQ4e-mtp` | code_python | 4096 | 1 | 1810.6 → 2097.0 | +15.8% | 128.3 → 125.6 | -2.1% | +0.2 |
-| `Qwen3.8-Flash-Next-oQ4e-mtp` | code_python | 32768 | 1 | 3639.7 → 4270.5 | +17.3% | 130.7 → 100.0 | -23.5% | -0.1 |
-| `Qwen3.8-Flash-Next-oQ4e-mtp` | novel_ko | 4096 | 1 | 1235.7 → 2766.5 | +123.9% | 96.8 → 111.4 | +15.1% | +0.2 |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | code_python | 1024 | 1 | 1041.3 → 1985.0 | +90.6% | 131.9 → 155.2 | +17.7% | +0.2 |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | code_python | 4096 | 1 | 1810.6 → 3643.5 | +101.2% | 128.3 → 142.1 | +10.8% | +0.2 |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | code_python | 32768 | 1 | 3639.7 → 4981.6 | +36.9% | 130.7 → 143.9 | +10.1% | -0.1 |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | code_python | 65536 | 1 | 3338.2 → 5114.8 | +53.2% | 115.7 → 123.5 | +6.7% | -0.2 |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | code_python | 131072 | 1 | 2307.2 → 5199.5 | +125.4% | 96.9 → 102.4 | +5.7% | -0.4 |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | novel_ko | 4096 | 1 | 1235.7 → 2763.9 | +123.7% | 96.8 → 103.7 | +7.1% | +0.2 |
 | `Qwen4-35B-A3B-oQ4e-mtp` | code_python | 1024 | 1 | 1240.6 → 1343.3 | +8.3% | 194.9 → 204.5 | +4.9% | +0.2 |
 | `Qwen4-35B-A3B-oQ4e-mtp` | code_python | 4096 | 1 | 2216.7 → 3346.6 | +51.0% | 171.2 → 193.3 | +12.9% | +0.1 |
 | `Qwen4-35B-A3B-oQ4e-mtp` | code_python | 32768 | 1 | 5708.8 → 8221.4 | +44.0% | 254.6 → 189.8 | -25.5% | +0.0 |
@@ -39,4 +41,4 @@ Comparing oMLX **`0.8.5` → `0.8.6`** (32 matched points).
 | `gemma-4-26B-A4B-it-oQ8e-mtp` | code_python | 32768 | 1 | 5106.0 → 6381.7 | +25.0% | 114.9 → 113.5 | -1.2% | -0.5 |
 | `gemma-4-26B-A4B-it-oQ8e-mtp` | novel_ko | 4096 | 1 | 6181.8 → 7847.3 | +26.9% | 135.4 → 106.2 | -21.6% | +0.4 |
 
-- **Mean Δ (0.8.5 → 0.8.6)**: PP `+31.9%`, TG `+0.5%`
+- **Mean Δ (0.8.5 → 0.8.6)**: PP `+38.3%`, TG `+2.1%`

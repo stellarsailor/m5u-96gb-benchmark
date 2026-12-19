@@ -78,6 +78,23 @@
 | 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 2097.0 | 125.6 | 1953.3 | 8.03 | 72.3 | 73.7 | 63/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 4270.5 | 100.0 | 7673.0 | 10.08 | 74.7 | 77.3 | 82/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 full re-benchmark |
 | 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 2766.5 | 111.4 | 1480.6 | 9.05 | 72.4 | 73.9 | 79/100% | 0 | MTP, PLE-SSD, A8 | Korean context scenario (4k); oMLX 0.8.6 full re-benchmark |
+| 2026-12-18 | 0.8.6 | code_python | 1024 | 1 | 1985.0 | 155.2 | 515.9 | 6.49 | 71.9 | 73.4 | 76/95% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 3643.5 | 142.1 | 1124.2 | 7.09 | 72.3 | 74.8 | 64/99% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 4981.6 | 143.9 | 6577.8 | 7.00 | 74.7 | 78.3 | 93/100% | 0 | MTP, PLE-SSD, A8 | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 2763.9 | 103.7 | 1482.0 | 9.72 | 72.4 | 74.9 | 76/100% | 0 | MTP, PLE-SSD, A8 | Korean context scenario (4k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | code_python | 65536 | 1 | 5114.8 | 123.5 | 12812.9 | 8.16 | 75.7 | 79.6 | 84/100% | 0 | MTP, PLE-SSD, A8 | long-context sweep (64k/128k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | code_python | 131072 | 1 | 5199.5 | 102.4 | 25208.4 | 9.84 | 77.7 | 82.0 | 91/100% | 0 | MTP, PLE-SSD, A8 | long-context sweep (64k/128k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+
+## `Qwen3.8-Flash-Next-oQ4h-mtp`
+
+- quant: `oQ4` · size: `105.2 GB` · ctx: `192k`
+
+| date | version | profile | prompt | batch | PP tok/s | TG tok/s | TTFT ms | TPOT ms | peak GB | phys GB | GPU% | therm | flags | notes |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2026-12-18 | 0.8.6 | code_python | 1024 | 1 | 336.3 | 73.3 | 3045.2 | 13.75 | 72.9 | 75.3 | 36/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 2379.8 | 130.6 | 1721.2 | 7.72 | 73.1 | 75.9 | 72/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 3442.1 | 82.7 | 9519.8 | 12.19 | 75.7 | 79.6 | 84/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 2582.3 | 119.8 | 1586.2 | 8.41 | 73.2 | 76.0 | 76/100% | 0 | MTP, PLE-SSD | Korean context scenario (4k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
 
 ## `Qwen4-35B-A3B-oQ4e-mtp`
 
