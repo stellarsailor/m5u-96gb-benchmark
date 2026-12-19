@@ -215,7 +215,7 @@ print(json.dumps({
 PY
   ) || { echo "bench failed/timed out: $LABEL" >&2; return 1; }
 
-  DATE=$(date +%F) TIMESTAMP=$(date -Iseconds) SCENARIO="$SCEN_JSON" OUT="$OUT" python3 - <<'PY'
+  if ! DATE=$(date +%F) TIMESTAMP=$(date -Iseconds) SCENARIO="$SCEN_JSON" OUT="$OUT" python3 - <<'PY'
 import json, os, re
 from pathlib import Path
 
@@ -228,19 +228,19 @@ meta = env_out["meta"]
 mi = env_out["model_info"]
 raw = env_out["raw"]
 
-assert raw.get("status") == "completed", f"unexpected status: {raw.get('status')} ({raw.get('error_message', '')})"
-
 date_str = os.environ["DATE"]
 ts_str = os.environ["TIMESTAMP"]
 bench_id = raw.get("bench_id") or f"bench-{date_str}-{abs(hash(ts_str)) % 10**8}"
 
-# Archive raw response JSON (contains no secrets)
+# Archive raw response JSON (contains no secrets), even for failed runs
 raw_dir = Path("results/raw")
 raw_dir.mkdir(parents=True, exist_ok=True)
 safe_id = re.sub(r"[^A-Za-z0-9._-]+", "_", bench_id)
 (raw_dir / f"{date_str}_{safe_id}.json").write_text(
     json.dumps({"date": date_str, "timestamp": ts_str, "scenario": scen, "meta": meta, "model_info": mi, "raw": raw}, indent=2, ensure_ascii=False) + "\n"
 )
+
+assert raw.get("status") == "completed", f"unexpected status: {raw.get('status')} ({raw.get('error_message', '')})"
 
 def infer_quant(model_id: str) -> str | None:
     m = re.search(r"(oQ\d+e?(?:-bf16)?(?:-mtp)?|bf16|fp16|\d+bit|Q\d+_[A-Z0-9_]+)", model_id, re.I)
@@ -293,8 +293,12 @@ with open(target, "a") as f:
 
 print(f"version: {meta['omlx_version']} | append: {len(raw['results'])} rows -> {target} | raw -> results/raw/{date_str}_{safe_id}.json")
 PY
+  then
+    echo "bench post-processing failed: $LABEL" >&2
+    return 1
+  fi
 
-  python3 report.py
+  python3 report.py || return 1
 }
 
 build_scen_from_profile() {

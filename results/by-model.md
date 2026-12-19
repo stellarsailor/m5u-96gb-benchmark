@@ -91,10 +91,11 @@
 
 | date | version | profile | prompt | batch | PP tok/s | TG tok/s | TTFT ms | TPOT ms | peak GB | phys GB | GPU% | therm | flags | notes |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2026-12-18 | 0.8.6 | code_python | 1024 | 1 | 336.3 | 73.3 | 3045.2 | 13.75 | 72.9 | 75.3 | 36/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
-| 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 2379.8 | 130.6 | 1721.2 | 7.72 | 73.1 | 75.9 | 72/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
-| 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 3442.1 | 82.7 | 9519.8 | 12.19 | 75.7 | 79.6 | 84/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
-| 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 2582.3 | 119.8 | 1586.2 | 8.41 | 73.2 | 76.0 | 76/100% | 0 | MTP, PLE-SSD | Korean context scenario (4k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
+| 2026-12-18 | 0.8.6 | code_python | 1024 | 1 | 1955.2 | 130.8 | 523.7 | 7.70 | 72.9 | 74.8 | 85/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison (clean rerun) |
+| 2026-12-18 | 0.8.6 | code_python | 4096 | 1 | 3131.9 | 116.1 | 1307.8 | 8.68 | 73.1 | 75.9 | 90/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison (clean rerun) |
+| 2026-12-18 | 0.8.6 | code_python | 32768 | 1 | 4166.2 | 125.5 | 7865.3 | 8.03 | 75.7 | 79.6 | 98/100% | 0 | MTP, PLE-SSD | baseline code scenario (1k/4k/32k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison (clean rerun) |
+| 2026-12-18 | 0.8.6 | novel_ko | 4096 | 1 | 2694.5 | 87.7 | 1520.1 | 11.50 | 73.2 | 76.0 | 86/100% | 0 | MTP, PLE-SSD | Korean context scenario (4k); oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison (clean rerun) |
+| 2026-12-18 | 0.8.6 | code_python | 65536 | 1 | 4171.1 | 113.9 | 15711.8 | 8.85 | 76.8 | 80.9 | 97/100% | 0 | MTP, PLE-SSD | long-context 64k only (128k blocked by prefill memory guard on oQ4h); Flash-Next oQ4h long-ctx 64k (128k exceeds prefill guard) |
 
 ## `Qwen4-35B-A3B-oQ4e-mtp`
 
