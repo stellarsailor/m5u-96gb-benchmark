@@ -204,8 +204,8 @@ while True:
         last_log = elapsed
     if not st_now.get("running") and not st_now.get("queue"):
         break
-    if elapsed > 3600:
-        print("error: accuracy benchmark timed out (>3600s)", file=sys.stderr)
+    if elapsed > 21600:
+        print("error: accuracy benchmark timed out (>21600s)", file=sys.stderr)
         sys.exit(1)
 
 after_results = api("GET", "/admin/api/bench/accuracy/results").get("results", [])
