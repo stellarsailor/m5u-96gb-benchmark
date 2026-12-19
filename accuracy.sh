@@ -95,7 +95,9 @@ PY
 REQ_B64=$(printf %s "$REQ_JSON" | base64 | tr -d '\n')
 echo "accuracy start: $MODEL_ID ($BENCH_SPEC, batch=$BATCH_SIZE, thinking=$THINKING)" >&2
 
-OUT=$(ssh -o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=6 "$HOST" "REQ_B64='$REQ_B64' python3 -" <<'PY'
+OUT_FILE=$(mktemp "${TMPDIR:-/tmp}/accuracy-out.XXXXXX")
+trap 'rm -f "$OUT_FILE"' EXIT
+ssh -o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=6 "$HOST" "REQ_B64='$REQ_B64' python3 -" > "$OUT_FILE" <<'PY' || { echo "accuracy benchmark failed: $MODEL_ID" >&2; exit 1; }
 import base64, glob, json, os, plistlib, subprocess, sys, time, urllib.error, urllib.request
 
 req_body = json.loads(base64.b64decode(os.environ["REQ_B64"]).decode())
@@ -231,13 +233,13 @@ print(json.dumps({
     "results": new_results,
 }, ensure_ascii=False))
 PY
-) || { echo "accuracy benchmark failed: $MODEL_ID" >&2; exit 1; }
 
-DATE=$(date +%F) TIMESTAMP=$(date -Iseconds) NOTE="$NOTE" OUT="$OUT" python3 - <<'PY'
+DATE=$(date +%F) TIMESTAMP=$(date -Iseconds) NOTE="$NOTE" OUT_FILE="$OUT_FILE" python3 - <<'PY'
 import json, os, re
 from pathlib import Path
 
-env_out = json.loads(os.environ["OUT"])
+with open(os.environ["OUT_FILE"]) as f:
+    env_out = json.load(f)
 req = env_out["request"]
 meta = env_out["meta"]
 mi = env_out["model_info"]

@@ -4,11 +4,11 @@
 
 ## Summary — oMLX 0.8.6
 
-| model | quant | size GB | flags | gsm8k | kmmlu |
-|---|---|---:|---|---|---|
-| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | **98.0%** (49/50) | **90.0%** (45/50) |
-| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | MTP, PLE-SSD, A8 | **92.0%** (46/50) | **56.0%** (28/50) |
-| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4 | 105.2 | MTP, PLE-SSD | **94.0%** (47/50) | **58.0%** (29/50) |
+| model | quant | size GB | flags | arc_challenge | gsm8k | hellaswag | kmmlu | truthfulqa | winogrande |
+|---|---|---:|---|---|---|---|---|---|---|
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | - | **98.0%** (49/50) | - | **90.0%** (45/50) | - | - |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | MTP, PLE-SSD, A8 | **97.5%** (390/400) | **94.0%** (282/300) | **94.2%** (377/400) | **65.4%** (327/500) | **94.3%** (283/300) | **90.2%** (361/400) |
+| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4 | 105.2 | MTP, PLE-SSD | - | **94.0%** (47/50) | - | **58.0%** (29/50) | - | - |
 
 > Note: Sampled runs (e.g. `n=50`) are intended for coarse quantization comparison; treat small 1–2 question differences as within sampling variance.
 
@@ -28,3 +28,9 @@
 | 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | kmmlu | 56.0% | 56.2% | 28/50 | 2 | 18.5 | 8 | off | deterministic | oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison |
 | 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4h-mtp` | gsm8k | 94.0% | 97.9% | 47/50 | 2 | 81.2 | 8 | off | deterministic | oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison (clean rerun) |
 | 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4h-mtp` | kmmlu | 58.0% | 58.0% | 29/50 | 0 | 12.6 | 8 | off | deterministic | oMLX 0.8.6 Flash-Next oQ4e vs oQ4h comparison (clean rerun) |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | arc_challenge | 97.5% | 97.5% | 390/400 | 0 | 108.2 | 8 | off | deterministic | deep accuracy comparison oQ4e vs oQ4h (kmmlu:500,gsm8k:300,arc_challenge:400,hellaswag:400,truthfulqa:300,winogrande:400) |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | gsm8k | 94.0% | 97.2% | 282/300 | 11 | 426.6 | 8 | off | deterministic | deep accuracy comparison oQ4e vs oQ4h (kmmlu:500,gsm8k:300,arc_challenge:400,hellaswag:400,truthfulqa:300,winogrande:400) |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | hellaswag | 94.2% | 94.2% | 377/400 | 0 | 131.6 | 8 | off | deterministic | deep accuracy comparison oQ4e vs oQ4h (kmmlu:500,gsm8k:300,arc_challenge:400,hellaswag:400,truthfulqa:300,winogrande:400) |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | kmmlu | 65.4% | 66.4% | 327/500 | 9 | 146.5 | 8 | off | deterministic | deep accuracy comparison oQ4e vs oQ4h (kmmlu:500,gsm8k:300,arc_challenge:400,hellaswag:400,truthfulqa:300,winogrande:400) |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | truthfulqa | 94.3% | 94.3% | 283/300 | 0 | 89.7 | 8 | off | deterministic | deep accuracy comparison oQ4e vs oQ4h (kmmlu:500,gsm8k:300,arc_challenge:400,hellaswag:400,truthfulqa:300,winogrande:400) |
+| 2026-12-18 | 0.8.6 | `Qwen3.8-Flash-Next-oQ4e-mtp` | winogrande | 90.2% | 90.2% | 361/400 | 0 | 94.9 | 8 | off | deterministic | deep accuracy comparison oQ4e vs oQ4h (kmmlu:500,gsm8k:300,arc_challenge:400,hellaswag:400,truthfulqa:300,winogrande:400) |

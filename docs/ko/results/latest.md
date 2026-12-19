@@ -23,11 +23,11 @@
 
 ## 정확도 요약 (oMLX 0.8.6 — 상세: `accuracy.md`)
 
-| model | quant | gsm8k | kmmlu |
-|---|---|---|---|
-| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | **98.0%** (49/50) | **90.0%** (45/50) |
-| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | **92.0%** (46/50) | **56.0%** (28/50) |
-| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4 | **94.0%** (47/50) | **58.0%** (29/50) |
+| model | quant | arc_challenge | gsm8k | hellaswag | kmmlu | truthfulqa | winogrande |
+|---|---|---|---|---|---|---|---|
+| `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | - | **98.0%** (49/50) | - | **90.0%** (45/50) | - | - |
+| `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | **97.5%** (390/400) | **94.0%** (282/300) | **94.2%** (377/400) | **65.4%** (327/500) | **94.3%** (283/300) | **90.2%** (361/400) |
+| `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4 | - | **94.0%** (47/50) | - | **58.0%** (29/50) | - | - |
 
 ## 전체 상세 측정 (oMLX 0.8.6)
 
