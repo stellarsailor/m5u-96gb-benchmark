@@ -617,7 +617,11 @@ def build_accuracy(acc_rows: list[dict], lang: str) -> str:
     models = sorted({r["model"] for r in ver_rows})
     latest_map = {}
     for r in ver_rows:
-        latest_map[(r["model"], r["benchmark"])] = r
+        key = (r["model"], r["benchmark"])
+        prev = latest_map.get(key)
+        # Prefer the largest sample per model/benchmark (deep over sampled), then latest.
+        if prev is None or (int(r.get("total") or 0), r.get("timestamp", "")) >= (int(prev.get("total") or 0), prev.get("timestamp", "")):
+            latest_map[key] = r
 
     lines.extend(
         [
