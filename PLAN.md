@@ -8,10 +8,10 @@ MLX runtime stack changes, model churn, and standardized benchmark numbers chron
 Core diary: `track.sh` (`history.md`, `models.md`); benchmark engine: `bench.sh` + `report.py`
 (`results/latest.md`, `results/by-model.md`, `results/diff.md`).
 
-**Extended purpose (2026-12-19): a model-selection journey.** Find the best local model per role
-on one 96GB Mac Studio: coding, chat/reasoning, agent/tool use, vision, and file classification /
-embedding. Role coverage and gaps are tracked in the README table; current role conclusions live in
-model notes and side-by-side comparison pages (starting with `results/flash-next-oq4e-vs-oq4h.md`).
+**Extended purpose (2026-12-19): role-based model evaluation.** Select the best local model per
+workload (coding, chat/reasoning, agent/tool use, vision, file classification/embedding) on one
+96GB Mac Studio. Coverage and gaps are tracked in the README table; role conclusions live in model
+notes and side-by-side comparison pages (starting with `results/flash-next-oq4e-vs-oq4h.md`).
 
 ## Architecture
 
@@ -71,7 +71,7 @@ Use `--skip-accuracy` for throughput-only runs.
 - [x] Default 3-language i18n (`en` root, `docs/ko/`, `docs/ja/`) with auto-generated reports and language switchers
 - [ ] Optional: multi-run median mode (`--runs 3`) for variance tracking on noisy short prompts
 
-## Model-selection roadmap
+## Role-based evaluation roadmap
 
 - [x] Chat/reasoning: kmmlu, gsm8k, arc_challenge, hellaswag, truthfulqa, winogrande (50 default, 2,300 deep, 300 thinking)
 - [ ] Coding: LiveCodeBench:100 comparison for Flash-Next oQ4e/oQ4h + NemoChonk (queued), then HumanEval/MBPP as needed

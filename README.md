@@ -8,20 +8,19 @@ This repository supports **3 languages by default — English (canonical), Korea
 
 oMLX updates constantly and the models I keep on disk keep evolving. Every time a version bumps or a model is added/removed, I snapshot the exact stack, non-secret global settings, and model catalog with `track.sh`, and re-run standardized throughput/accuracy presets with `bench.sh` / `accuracy.sh` to track regressions and gains across versions.
 
-## Purpose: a model-selection journey
+## Purpose
 
-This repository is a running journey to find the best local model for each job on one 96GB Mac Studio — not just a leaderboard. Every version bump, quant change, and benchmark run narrows the answer for these roles:
+This repository evaluates candidate local models on a single 96 GB Mac Studio and records which model is the best fit for each workload. Versioned stack changes, quantization choices, throughput, and task accuracy are recorded so model selection is based on reproducible measurements.
 
-| Role | What we measure | Current coverage | Next steps |
+| Workload | Evaluation focus | Current coverage | Planned |
 |---|---|---|---|
-| **Coding** | Code generation / repair, long-code context | `livecodebench` (sandboxed pass@1), `humaneval`, `mbpp` available in `accuracy.sh`; LiveCodeBench comparison queued for Flash-Next oQ4e/oQ4h and NemoChonk | Run LiveCodeBench:100 on candidate models, add SWE-bench / Terminal-Bench style agentic coding via an external harness |
-| **Chat / reasoning** | Knowledge, math, science, commonsense, truthfulness | `kmmlu`, `gsm8k`, `arc_challenge`, `hellaswag`, `truthfulqa`, `winogrande` at 50-sample default, 2,300-sample deep, and thinking-mode passes | Keep 3-language deep reports, compare thinking on/off, write role notes in `model_notes.json` |
-| **Agent** | Tool calling, multi-step task completion | Throughput + general accuracy only; oMLX has no built-in agent benchmark | Add an external agentic harness (tool-calling tests, Terminal-Bench / SWE-bench) and record results alongside these reports |
-| **Vision** | Image QA, OCR, document understanding | VLM throughput rows only; current accuracy suite is text-only | Add an external VLM evaluation suite (e.g., MMMU, OCR/document tasks) and track VLM prompts separately |
-| **File classification / embedding** | Embedding quality, reranker and classification accuracy | Not covered yet | Build a labeled local file-classification/retrieval test set and record embedding/reranker models here |
+| **Coding** | Code generation and repair, long-code context | `livecodebench` (sandboxed pass@1), `humaneval`, and `mbpp` available in `accuracy.sh`; LiveCodeBench comparison for Flash-Next oQ4e/oQ4h and NemoChonk queued | LiveCodeBench:100 on candidate models; agentic coding via an external harness (SWE-bench / Terminal-Bench) |
+| **Chat / reasoning** | Knowledge, math, science, commonsense, truthfulness | `kmmlu`, `gsm8k`, `arc_challenge`, `hellaswag`, `truthfulqa`, `winogrande` at 50-sample default, 2,300-sample deep, and thinking-mode passes | Ongoing 3-language reports, thinking on/off comparison, role notes in `model_notes.json` |
+| **Agent** | Tool calling, multi-step task completion | Throughput and general accuracy only; no built-in agent benchmark in oMLX | External agentic harness (tool-calling tests, Terminal-Bench / SWE-bench) recorded alongside these reports |
+| **Vision** | Image QA, OCR, document understanding | VLM throughput rows only; current accuracy suite is text-only | External VLM evaluation suite (MMMU, OCR/document tasks) with VLM prompts tracked separately |
+| **File classification / embedding** | Embedding quality, reranker and classification accuracy | Not covered yet | Labeled local file-classification/retrieval test set and embedding/reranker model records |
 
-Current role conclusions live in the model notes, `results/flash-next-oq4e-vs-oq4h.md`, and the generated reports; gaps above are explicit roadmap items, not finished coverage.
-
+Role conclusions are kept in the model notes, `results/flash-next-oq4e-vs-oq4h.md`, and the generated reports. Items listed under Planned are not yet measured.
 
 ## What is recorded
 
