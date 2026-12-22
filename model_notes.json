@@ -3,9 +3,9 @@
   "Qwen3.8-Flash-Next-oQ4e-mtp": {
     "role": "flagship / heavy",
     "note": {
-      "en": "Primary large model; forced PLE-SSD offload keeps 105GB model at ~75GB peak RAM (~130 TG)",
-      "ko": "주력 대형 모델; PLE-SSD 강제 오프로드로 105GB 모델을 ~75GB 피크 RAM에서 ~130 TG로 구동",
-      "ja": "主力大型モデル。PLE-SSD強制オフロードにより105GBモデルを約75GBピークRAM・約130 TGで動作"
+      "en": "Primary large model; forced PLE-SSD offload keeps 105GB model at ~75GB peak RAM (~130 TG). 0.8.8 after idle oMLX restart: 64k/128k bench pass (PP ~4909/5164, TG ~130/102, peak 77.5GB) and a 157,264-token gateway chat passed (TTFT 30.7s); before restart the prefill guard rejected 128k by 0.09GB (86.30 vs 86.21GB limit).",
+      "ko": "주력 대형 모델; PLE-SSD 강제 오프로드로 105GB 모델을 ~75GB 피크 RAM에서 ~130 TG로 구동. 0.8.8에서 유휴 oMLX 재시작 후 64k/128k 벤치 통과(PP ~4909/5164, TG ~130/102, 피크 77.5GB), 157,264토큰 게이트웨이 채팅도 통과(TTFT 30.7초). 재시작 전에는 프리필 가드가 128k를 0.09GB 차이(86.30 vs 86.21GB)로 거절했음.",
+      "ja": "主力大型モデル。PLE-SSD強制オフロードにより105GBモデルを約75GBピークRAM・約130 TGで動作。0.8.8でアイドル状態のoMLX再起動後、64k/128kベンチ通過（PP約4909/5164、TG約130/102、ピーク77.5GB）、157,264トークンのゲートウェイチャットも通過（TTFT 30.7秒）。再起動前はプリフィルガードが128kを0.09GB差（86.30対86.21GB）で拒否した。"
     }
   },
   "Qwen3.8-27B-oQ8e-mtp": {
@@ -86,6 +86,14 @@
       "en": "oQh v2 trellis variant of Flash-Next oQ4e; lower KL per model card but ~10-18% slower with no significant accuracy gain; 128k blocked by prefill memory guard",
       "ko": "Flash-Next oQ4e의 oQh v2 trellis 변형; 모델 카드상 KL은 약간 낮지만 벤치마크에서 10~18% 느리고 정확도 유의미한 향상 없음; 128k는 프리필 메모리 가드에 막힘",
       "ja": "Flash-Next oQ4eのoQh v2 trellis版。モデルカード上のKLはやや低いが、ベンチマークでは10〜18%遅く精度の有意な向上なし。128kはプリフィルメモリガードで拒否"
+    }
+  },
+  "Muse-Glimmer-1.5-30B-MLX-4bit": {
+    "role": "general-vlm / 1M-ctx",
+    "note": {
+      "en": "Muse Glimmer 1.5 30B 4-bit (1M ctx, no MTP; A8 prefill on in 0.8.8). Current checkpoint lmstudio-community 17.0GB (kmmlu 86%, gsm8k 98%; PP ~1.05-1.11k, TG ~41-43) is slower than the older mlx-community 19.1GB checkpoint (0.8.7: PP ~1.7k, TG ~54-58) kept only as history.",
+      "ko": "Muse Glimmer 1.5 30B 4-bit(1M 컨텍스트, MTP 없음, 0.8.8에서 A8 프리필 켬). 현재 체크포인트 lmstudio-community 17.0GB는 kmmlu 86%, gsm8k 98%, PP ~1.05~1.11k, TG ~41~43으로 옛 mlx-community 19.1GB 체크포인트(0.8.7: PP ~1.7k, TG ~54~58)보다 느려요(옛 체크포인트는 이력으로만 유지).",
+      "ja": "Muse Glimmer 1.5 30B 4-bit（1Mコンテキスト、MTPなし、0.8.8でA8 prefill有効）。現在のチェックポイントlmstudio-community 17.0GBはkmmlu 86%、gsm8k 98%、PP約1.05〜1.11k、TG約41〜43で、旧mlx-community 19.1GBチェックポイント（0.8.7: PP約1.7k、TG約54〜58）より低速です（旧チェックポイントは履歴のみ保持）。"
     }
   }
 }

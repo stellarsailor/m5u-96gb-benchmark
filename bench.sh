@@ -368,6 +368,83 @@ for m in "${MODELS_LIST[@]}"; do
   fi
 done
 
+if [[ "$MODE" == "all" ]]; then
+  # Full sweeps churn large models in and out; pause the gateway, wait until idle, restart oMLX once, then resume.
+  echo "post-bench: pausing gateway and requesting oMLX restart when idle..." >&2
+  ssh -o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=6 "$HOST" python3 - <<'PY' || echo "post-bench: oMLX restart skipped or failed (non-fatal)" >&2
+import json, os, signal, subprocess, sys, time, urllib.request, urllib.error
+key = json.load(open(os.path.expanduser("~/.omlx/settings.json")))["auth"]["api_key"]
+def api(method, path, body=None, timeout=15, port=8001):
+    data = json.dumps(body).encode() if body is not None else None
+    h = {"Authorization": "Bearer " + key}
+    if data is not None:
+        h["Content-Type"] = "application/json"
+    req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=data, headers=h, method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode())
+
+def omlx_idle():
+    act = api("GET", "/admin/api/activity").get("active_models", {})
+    q = api("GET", "/admin/api/bench/accuracy/queue/status")
+    return (int(act.get("total_active_requests") or 0) == 0
+            and int(act.get("total_waiting_requests") or 0) == 0
+            and not q.get("running") and not q.get("queue"))
+
+def gateway_idle():
+    h = api("GET", "/health", port=8000)
+    return not h.get("active") and int(h.get("queued") or 0) == 0
+
+deadline = time.time() + 60
+while time.time() < deadline:
+    if omlx_idle() and gateway_idle():
+        break
+    time.sleep(2)
+else:
+    print("post-bench: busy for >60s, skipping restart", file=sys.stderr)
+    sys.exit(0)
+
+pids = subprocess.check_output(["pgrep", "-f", "project-gateway/dist/main.js"], text=True).split()
+if not pids:
+    print("post-bench: gateway pid not found, skipping restart", file=sys.stderr)
+    sys.exit(0)
+paused = []
+try:
+    for pid in pids:
+        os.kill(int(pid), signal.SIGSTOP)
+        paused.append(int(pid))
+    time.sleep(0.5)
+    # If a request slipped in between the idle check and SIGSTOP, resume and skip restart.
+    if not omlx_idle():
+        for pid in paused:
+            os.kill(pid, signal.SIGCONT)
+        paused.clear()
+        print("post-bench: request arrived before pause, skipping restart", file=sys.stderr)
+        sys.exit(0)
+    api("POST", "/admin/api/server/restart")
+    print("post-bench: oMLX restart requested (gateway paused)", file=sys.stderr)
+    deadline = time.time() + 60
+    healthy = False
+    while time.time() < deadline:
+        time.sleep(2)
+        try:
+            api("GET", "/v1/models", timeout=3)
+            healthy = True
+            break
+        except Exception:
+            pass
+    if not healthy:
+        print("post-bench: warning: oMLX not confirmed healthy within 60s", file=sys.stderr)
+finally:
+    for pid in paused:
+        try:
+            os.kill(pid, signal.SIGCONT)
+        except ProcessLookupError:
+            pass
+    if paused:
+        print("post-bench: gateway resumed", file=sys.stderr)
+PY
+fi
+
 if [[ ${#FAILS[@]} -gt 0 ]]; then
   echo "COMPLETED WITH ${#FAILS[@]} FAILURE(S):" >&2
   for f in "${FAILS[@]}"; do

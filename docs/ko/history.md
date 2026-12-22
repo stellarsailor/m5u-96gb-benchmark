@@ -5,6 +5,24 @@
 ## 2026-12-22 · oMLX 0.8.8 (build `4426`)
 
 - 런타임 스택: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
+- 전역 설정: burst=`balanced` · chunked_prefill=`False` · max_conc=`4` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
+- 기본 모델: `Qwen4-35B-A3B-oQ8e-mtp`
+- 설치 모델 (9): `Inkling-2-Mini-oQ4e-mtp`, `Muse-Glimmer-1.5-30B-MLX-4bit`, `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`
+- 변경 사항: settings: memory.memory_guard_custom_ceiling_gb (90.0 -> 0.0)
+- 메모: Reverted memory_guard_custom_ceiling_gb 90 -> 0 (previous setting; custom ceiling only applies in custom tier)
+
+## 2026-12-22 · oMLX 0.8.8 (build `4426`)
+
+- 런타임 스택: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
+- 전역 설정: burst=`balanced` · chunked_prefill=`False` · max_conc=`4` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
+- 기본 모델: `Qwen4-35B-A3B-oQ8e-mtp`
+- 설치 모델 (9): `Inkling-2-Mini-oQ4e-mtp`, `Muse-Glimmer-1.5-30B-MLX-4bit`, `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`
+- 변경 사항: settings: scheduler.max_concurrent_requests (2 -> 4)
+- 메모: oMLX 0.8.8: new Muse Glimmer 1.5 lmstudio-community checkpoint (17.0GB), A8 prefill on, max_concurrent_requests 4; outlier re-checks superseded
+
+## 2026-12-22 · oMLX 0.8.8 (build `4426`)
+
+- 런타임 스택: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
 - 전역 설정: burst=`balanced` · chunked_prefill=`False` · max_conc=`2` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
 - 기본 모델: `Qwen4-35B-A3B-oQ8e-mtp`
 - 설치 모델 (9): `Inkling-2-Mini-oQ4e-mtp`, `Muse-Glimmer-1.5-30B-MLX-4bit`, `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`

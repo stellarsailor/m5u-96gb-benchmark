@@ -34,7 +34,8 @@ I18N = {
         "acc_summary": "Accuracy Summary (oMLX {ver} — see `accuracy.md`)",
         "detailed": "Detailed Measurements (oMLX {ver})",
         "metrics_legend": "`peak GB`: MLX active peak · `phys GB`: OS process physical footprint peak · `GPU%`: avg/max · `therm`: macOS thermal pressure max (`0` = nominal)",
-        "legacy_note": "Note: {n} legacy/verification row(s) marked `valid: false` in `results.jsonl` are preserved for auditability and excluded from the tables above.",
+        "legacy_note": "Note: {n} invalid/superseded row(s) marked `valid: false` in `results.jsonl` are preserved for auditability and excluded from the tables above.",
+        "diff_noise_note": "Note: Throughput is single-run; run-to-run variance can reach ±10–20% from GPU clocks and background cache scans. Values differing by >20% between versions were re-measured, and earlier duplicate rows were marked `valid: false`.",
         "bymodel_title": "Benchmark History by Model",
         "bymodel_empty": "No valid measurements recorded yet.",
         "diff_title": "Cross-Version Benchmark Diff",
@@ -46,7 +47,7 @@ I18N = {
         "diff_mean": "**Mean Δ ({prev} → {curr})**",
         "acc_title": "Accuracy Benchmark Results",
         "acc_empty": "No accuracy benchmarks recorded yet. Run `./accuracy.sh --model <model_id>` to record.",
-        "acc_summary_h2": "Summary — oMLX {ver}",
+        "acc_summary_h2": "Summary — best available result per model",
         "acc_all_h2": "All Accuracy Runs",
         "acc_sample_note": "Note: Sampled runs (e.g. `n=50`) are intended for coarse quantization comparison; treat small 1–2 question differences as within sampling variance.",
     },
@@ -62,7 +63,8 @@ I18N = {
         "acc_summary": "정확도 요약 (oMLX {ver} — 상세: `accuracy.md`)",
         "detailed": "전체 상세 측정 (oMLX {ver})",
         "metrics_legend": "`peak GB`: MLX 활성 피크 · `phys GB`: OS 프로세스 물리 메모리 피크 · `GPU%`: 평균/최대 · `therm`: macOS 열 압력 최대치 (`0` = 정상)",
-        "legacy_note": "참고: `results.jsonl`에 `valid: false`로 표시된 초기 검증용 {n}개 행은 감사 이력 보존을 위해 유지되며 위 표에서는 제외됩니다.",
+        "legacy_note": "참고: `results.jsonl`에 `valid: false`로 표시된 무효/대체 {n}개 행은 감사 이력 보존을 위해 유지되며 위 표에서는 제외됩니다.",
+        "diff_noise_note": "참고: 처리량은 단일 실행 측정이라 GPU 클럭·백그라운드 캐시 스캔 영향으로 10~20% 편차가 날 수 있어요. 버전 간 20% 이상 차이 난 값은 재측정했고, 이전 중복 행은 `valid: false`로 표시했어요.",
         "bymodel_title": "모델별 벤치마크 히스토리",
         "bymodel_empty": "아직 기록된 유효 측정 결과가 없습니다.",
         "diff_title": "버전 간 벤치마크 비교 (Δ%)",
@@ -74,7 +76,7 @@ I18N = {
         "diff_mean": "**평균 Δ ({prev} → {curr})**",
         "acc_title": "정확도 벤치마크 결과",
         "acc_empty": "아직 기록된 정확도 벤치마크가 없습니다. `./accuracy.sh --model <model_id>`로 측정하세요.",
-        "acc_summary_h2": "요약 — oMLX {ver}",
+        "acc_summary_h2": "요약 — 모델별 최적 결과",
         "acc_all_h2": "전체 정확도 실행 기록",
         "acc_sample_note": "참고: 샘플링 실행(예: `n=50`)은 양자화 간 큰 경향 비교용이며, 1~2문항 차이는 표본 오차 범위로 해석하세요.",
     },
@@ -90,7 +92,8 @@ I18N = {
         "acc_summary": "精度サマリー（oMLX {ver} — 詳細: `accuracy.md`）",
         "detailed": "詳細測定ログ（oMLX {ver}）",
         "metrics_legend": "`peak GB`: MLXアクティブピーク · `phys GB`: OSプロセス物理メモリピーク · `GPU%`: 平均/最大 · `therm`: macOS熱圧力最大値（`0` = 正常）",
-        "legacy_note": "注: `results.jsonl` 内の `valid: false` マーク付き初期検証行 {n} 件は監査履歴として保持しつつ、上記の表からは除外しています。",
+        "legacy_note": "注: `results.jsonl` 内の `valid: false` マーク付きの無効・差し替え行 {n} 件は監査履歴として保持しつつ、上記の表からは除外しています。",
+        "diff_noise_note": "注: スループットは1回限りの測定のため、GPUクロックやバックグラウンドのキャッシュスキャンの影響で10〜20%のばらつきが出ることがあります。バージョン間で20%以上差が出た値は再測定し、以前の重複行は `valid: false` としています。",
         "bymodel_title": "モデル別ベンチマーク履歴",
         "bymodel_empty": "有効な測定結果はまだ記録されていません。",
         "diff_title": "バージョン間ベンチマーク比較（Δ%）",
@@ -102,7 +105,7 @@ I18N = {
         "diff_mean": "**平均 Δ（{prev} → {curr}）**",
         "acc_title": "精度ベンチマーク結果",
         "acc_empty": "精度ベンチマークはまだ記録されていません。`./accuracy.sh --model <model_id>` で実行してください。",
-        "acc_summary_h2": "サマリー — oMLX {ver}",
+        "acc_summary_h2": "サマリー — モデル別のベスト結果",
         "acc_all_h2": "全精度テスト履歴",
         "acc_sample_note": "注: サンプリング実行（例: `n=50`）は量子化間の傾向把握を目的としており、1〜2問の差は標本誤差の範囲として扱ってください。",
     },
@@ -401,7 +404,7 @@ def build_latest(tp_rows: list[dict], acc_rows: list[dict], invalid_count: int, 
             ]
         )
         for m in acc_models:
-            sample = next(r for r in ver_acc if r["model"] == m)
+            sample = next(r for r in reversed(sorted(ver_acc, key=row_sort_key)) if r["model"] == m)
             cells = []
             for s in suites:
                 ar = acc_latest.get((m, s))
@@ -534,7 +537,7 @@ def build_diff(tp_rows: list[dict], lang: str) -> str:
     def latest_map(ver: str) -> dict[tuple, dict]:
         out = {}
         for r in sorted([x for x in tp_rows if x["omlx_version"] == ver], key=row_sort_key):
-            out[(r["model"], r["profile"], int(r["prompt_len"]), fmt_batch(r))] = r
+            out[(r["model"], r.get("checkpoint") or "", r["profile"], int(r["prompt_len"]), fmt_batch(r))] = r
         return out
 
     prev_map = latest_map(prev_v)
@@ -561,7 +564,7 @@ def build_diff(tp_rows: list[dict], lang: str) -> str:
         return f"{sign}{d:.1f}%", d
 
     for k in common:
-        model, profile, prompt, batch = k
+        model, _checkpoint, profile, prompt, batch = k
         a, b = prev_map[k], curr_map[k]
         pp_s, pp_d = pct(a.get("pp_tok_s"), b.get("pp_tok_s"))
         tg_s, tg_d = pct(a.get("tg_tok_s"), b.get("tg_tok_s"))
@@ -598,6 +601,8 @@ def build_diff(tp_rows: list[dict], lang: str) -> str:
         lines.append(
             f"- {t['diff_mean'].format(prev=prev_v, curr=curr_v)}: PP `{'+' if avg_pp >= 0 else ''}{avg_pp:.1f}%`, TG `{'+' if avg_tg >= 0 else ''}{avg_tg:.1f}%`"
         )
+    lines.append("")
+    lines.append(f"> {t['diff_noise_note']}")
     return "\n".join(lines) + "\n"
 
 
@@ -610,13 +615,10 @@ def build_accuracy(acc_rows: list[dict], lang: str) -> str:
         return "\n".join(lines) + "\n"
 
     rows = sorted(acc_rows, key=row_sort_key)
-    latest_ver = max({r["omlx_version"] for r in rows}, key=ver_key)
-    ver_rows = [r for r in rows if r["omlx_version"] == latest_ver]
-
-    suites = sorted({r["benchmark"] for r in ver_rows})
-    models = sorted({r["model"] for r in ver_rows})
+    suites = sorted({r["benchmark"] for r in rows})
+    models = sorted({r["model"] for r in rows})
     latest_map = {}
-    for r in ver_rows:
+    for r in rows:
         key = (r["model"], r["benchmark"])
         prev = latest_map.get(key)
         # Prefer the largest sample per model/benchmark (deep over sampled), then latest.
@@ -625,14 +627,14 @@ def build_accuracy(acc_rows: list[dict], lang: str) -> str:
 
     lines.extend(
         [
-            f"## {t['acc_summary_h2'].format(ver=latest_ver)}",
+            f"## {t['acc_summary_h2']}",
             "",
             "| model | quant | size GB | flags | " + " | ".join(suites) + " |",
             "|---|---|---:|---|" + "|".join(["---"] * len(suites)) + "|",
         ]
     )
     for m in models:
-        sample = next(r for r in ver_rows if r["model"] == m)
+        sample = next(r for r in reversed(sorted(rows, key=row_sort_key)) if r["model"] == m)
         cells = []
         for s in suites:
             r = latest_map.get((m, s))

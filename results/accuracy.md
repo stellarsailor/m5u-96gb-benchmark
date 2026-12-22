@@ -2,16 +2,21 @@
 
 # Accuracy Benchmark Results
 
-## Summary — oMLX 0.8.6
+## Summary — best available result per model
 
 | model | quant | size GB | flags | arc_challenge | gsm8k | hellaswag | kmmlu | livecodebench | truthfulqa | winogrande |
 |---|---|---:|---|---|---|---|---|---|---|---|
-| `Inkling-2-Mini-oQ4e-mtp` | oQ4e-mtp | 16.5 | MTP | - | - | - | - | **73.0%** (73/100) | - | - |
+| `Inkling-2-Mini-oQ4e-mtp` | oQ4e-mtp | 16.5 | MTP | - | **96.0%** (48/50) | - | **72.0%** (36/50) | **73.0%** (73/100) | - | - |
+| `Muse-Glimmer-1.5-30B-MLX-4bit` | 4bit | 17.0 | no-MTP, A8 | - | **98.0%** (49/50) | - | **86.0%** (43/50) | - | - | - |
 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | oQ4e-mtp | 57.1 | MTP | **97.0%** (388/400) | **98.0%** (294/300) | **86.5%** (346/400) | **80.0%** (400/500) | **87.0%** (87/100) | **87.0%** (261/300) | **85.0%** (340/400) |
-| `Qwen3.8-27B-oQ8e-mtp` | oQ8e-mtp | 29.3 | MTP, A8 | - | - | - | - | **85.0%** (85/100) | - | - |
+| `Qwen3.6-35B-A3B-oQ8e-mtp` | oQ8e-mtp | 37.8 | MTP | - | **94.0%** (47/50) | - | **60.0%** (30/50) | - | - | - |
+| `Qwen3.8-27B-oQ8e-mtp` | oQ8e-mtp | 29.3 | MTP, A8 | - | **92.0%** (46/50) | - | **60.0%** (30/50) | **85.0%** (85/100) | - | - |
 | `Qwen3.8-Flash-Next-oQ4e-mtp` | oQ4e-mtp | 105.3 | MTP, PLE-SSD, A8 | **97.5%** (390/400) | **94.0%** (282/300) | **94.2%** (377/400) | **65.4%** (327/500) | **86.0%** (86/100) | **94.3%** (283/300) | **90.2%** (361/400) |
 | `Qwen3.8-Flash-Next-oQ4h-mtp` | oQ4h-mtp | 105.2 | MTP, PLE-SSD | **97.5%** (390/400) | **94.0%** (282/300) | **94.8%** (379/400) | **67.0%** (335/500) | **89.0%** (89/100) | **95.3%** (286/300) | **89.5%** (358/400) |
-| `Qwen4-35B-A3B-oQ8e-mtp` | oQ8e-mtp | 60.7 | MTP, PLE-SSD, A8 | - | - | - | - | **63.0%** (63/100) | - | - |
+| `Qwen4-35B-A3B-oQ4e-mtp` | oQ4e-mtp | 34.4 | MTP, PLE-SSD, A8 | - | **94.0%** (47/50) | - | **56.0%** (28/50) | - | - | - |
+| `Qwen4-35B-A3B-oQ6e-mtp` | oQ6e-mtp | 47.6 | MTP, PLE-SSD, A8 | - | **96.0%** (48/50) | - | **64.0%** (32/50) | - | - | - |
+| `Qwen4-35B-A3B-oQ8e-mtp` | oQ8e-mtp | 60.7 | MTP, PLE-SSD, A8 | - | **94.0%** (47/50) | - | **62.0%** (31/50) | **63.0%** (63/100) | - | - |
+| `gemma-4-26B-A4B-it-oQ8e-mtp` | oQ8e-mtp | 28.2 | MTP | - | **96.0%** (48/50) | - | **72.0%** (36/50) | - | - | - |
 
 > Note: Sampled runs (e.g. `n=50`) are intended for coarse quantization comparison; treat small 1–2 question differences as within sampling variance.
 
@@ -67,3 +72,20 @@
 | 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | gsm8k | 94.0% | 95.0% | 94/100 | 1 | 322.8 | 8 | on | deterministic | NemoChonk deep accuracy (gsm8k:100, thinking=1 (thinking budget off; Nemo low-effort reasoning) |
 | 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | arc_challenge | 96.0% | 96.0% | 48/50 | 0 | 31.0 | 8 | on | deterministic | NemoChonk deep accuracy (arc_challenge:50, thinking=1 (thinking budget off; Nemo low-effort reasoning) |
 | 2026-12-19 | 0.8.6 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | truthfulqa | 80.0% | 80.0% | 40/50 | 0 | 169.4 | 8 | on | deterministic | NemoChonk deep accuracy (truthfulqa:50, thinking=1 (thinking budget off; Nemo low-effort reasoning) |
+| 2026-12-22 | 0.8.8 | `Muse-Glimmer-1.5-30B-MLX-4bit` | kmmlu | 82.0% | 85.4% | 41/50 | 2 | 852.1 | 8 | on | deterministic | 0.8.8 Muse Glimmer 1.5 baseline accuracy; checkpoint: mlx-community 19.1GB; checkpoint: mlx-community-19.1GB |
+| 2026-12-22 | 0.8.8 | `Muse-Glimmer-1.5-30B-MLX-4bit` | gsm8k | 98.0% | 98.0% | 49/50 | 0 | 965.9 | 8 | on | deterministic | 0.8.8 Muse Glimmer 1.5 lmstudio-community 17.0GB accuracy; checkpoint: lmstudio-community 17.0GB; checkpoint: lmstudio-community-17.0GB |
+| 2026-12-22 | 0.8.8 | `Muse-Glimmer-1.5-30B-MLX-4bit` | kmmlu | 86.0% | 87.8% | 43/50 | 1 | 1515.6 | 8 | on | deterministic | 0.8.8 Muse Glimmer 1.5 lmstudio-community 17.0GB accuracy; checkpoint: lmstudio-community 17.0GB; checkpoint: lmstudio-community-17.0GB |
+| 2026-12-22 | 0.8.8 | `Inkling-2-Mini-oQ4e-mtp` | gsm8k | 96.0% | 96.0% | 48/50 | 0 | 201.1 | 8 | on | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Inkling-2-Mini-oQ4e-mtp` | kmmlu | 72.0% | 97.3% | 36/50 | 13 | 652.7 | 8 | on | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | gsm8k | 98.0% | 98.0% | 49/50 | 0 | 86.0 | 8 | on | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | kmmlu | 86.0% | 89.4% | 43/50 | 3 | 202.6 | 8 | on | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Qwen3.6-35B-A3B-oQ8e-mtp` | gsm8k | 94.0% | 95.9% | 47/50 | 1 | 43.1 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Qwen3.6-35B-A3B-oQ8e-mtp` | kmmlu | 60.0% | 60.0% | 30/50 | 0 | 10.2 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Qwen3.8-Flash-Next-oQ4e-mtp` | gsm8k | 92.0% | 95.8% | 46/50 | 2 | 58.3 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Qwen3.8-Flash-Next-oQ4e-mtp` | kmmlu | 46.0% | 56.1% | 23/50 | 1 | 13.4 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Qwen4-35B-A3B-oQ8e-mtp` | gsm8k | 94.0% | 94.0% | 47/50 | 0 | 33.4 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Qwen4-35B-A3B-oQ8e-mtp` | kmmlu | 62.0% | 65.9% | 31/50 | 6 | 26.0 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `gemma-4-26B-A4B-it-oQ8e-mtp` | gsm8k | 96.0% | 98.0% | 48/50 | 1 | 49.4 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `gemma-4-26B-A4B-it-oQ8e-mtp` | kmmlu | 72.0% | 72.0% | 36/50 | 0 | 19.7 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Qwen3.8-27B-oQ8e-mtp` | gsm8k | 92.0% | 97.9% | 46/50 | 3 | 113.2 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
+| 2026-12-22 | 0.8.8 | `Qwen3.8-27B-oQ8e-mtp` | kmmlu | 60.0% | 60.0% | 30/50 | 0 | 17.3 | 8 | off | deterministic | oMLX 0.8.8 accuracy kmmlu:50 gsm8k:50 |
