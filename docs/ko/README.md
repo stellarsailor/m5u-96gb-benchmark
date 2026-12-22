@@ -77,7 +77,14 @@ oMLX는 빠르게 업데이트되고 디스크에 유지하는 모델도 계속 
 
 # 5. results.jsonl에서 EN/KO/JA 마크다운 리포트 전체 재생성
 python3 report.py
+
+# 6. 에이전트 하네스: Harbor(Docker) + OpenCode로 Terminal-Bench 실행
+./agentbench.sh --target local --model Qwen3.8-Flash-Next-oQ4e-mtp --tasks 1 --dry-run
+./agentbench.sh --target local --model NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp --tasks 1
+./agentbench.sh --target cloud --model deepseek-v4.1-flash
 ```
+
+에이전트 실행에는 Docker와 `harbor`(`uv tool install harbor`)가 필요합니다. Docker VM은 최소 8GB 메모리가 필요하고, Terminal-Bench 이미지가 amd64라서 colima는 `--vz-rosetta --memory 8 --cpu 4 --disk 60`으로 시작해야 해요. 결과는 `jobs/`(gitignore)에 저장되고 `harbor view -o jobs`로 볼 수 있어요. `--target local`은 Studio의 oMLX 게이트웨이(Tailscale)를 가리키며 API 키는 실행 시 SSH로 원격에서 읽어옵니다. `--target cloud`는 OpenCode Go를 사용하며 키는 `~/.pi/agent/auth.json`에서 읽어요. 기본값은 1태스크·1샘플 스모크 실행이고, 전체 Terminal-Bench는 `--tasks 89 --samples 5`를 넘기면 돼요.
 
 `track.sh`와 `bench.sh`는 SSH(`STUDIO_SSH`, 기본 별칭 `mac-studio`)로 Mac Studio에 접속합니다.
 처리량 벤치마크는 항상 로컬 게이트웨이(`127.0.0.1:8000/v1/bench`)를 경유해 배타적 FIFO 실행과 상주 모델 사전 정리를 보장합니다.

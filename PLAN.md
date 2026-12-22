@@ -76,6 +76,8 @@ Use `--skip-accuracy` for throughput-only runs.
 - [x] Chat/reasoning: kmmlu, gsm8k, arc_challenge, hellaswag, truthfulqa, winogrande (50 default, 2,300 deep, 300 thinking)
 - [ ] Coding: LiveCodeBench:100 comparison for Flash-Next oQ4e/oQ4h + NemoChonk (queued), then HumanEval/MBPP as needed
 - [ ] Agent: external tool-calling / Terminal-Bench / SWE-bench style harness
+  - [x] Harbor + Terminal-Bench 2.1 setup via `agentbench.sh` (OpenCode harness; local oMLX and OpenCode Go targets)
+  - [ ] Record Terminal-Bench results and compare local models vs OpenCode Go
 - [ ] Vision: external VLM image QA / OCR / document suite
 - [ ] File classification / embedding: labeled local file-classification and retrieval test set
 - [ ] Write role recommendations (coding, chat, agent, vision, classification) in `model_notes.json` and comparison pages

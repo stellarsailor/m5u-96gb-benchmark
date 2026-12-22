@@ -14,3 +14,6 @@ __pycache__/
 # Local-only private archive (models excluded from the public repo)
 .private-models
 private/
+
+# Harbor / Terminal-Bench job outputs (local only)
+jobs/

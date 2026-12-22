@@ -79,7 +79,14 @@ Practical findings for a 96 GB buyer:
 
 # 5. Regenerate all EN/KO/JA markdown reports from results.jsonl
 python3 report.py
+
+# 6. Agent harness: Terminal-Bench via Harbor (Docker) + OpenCode
+./agentbench.sh --target local --model Qwen3.8-Flash-Next-oQ4e-mtp --tasks 1 --dry-run
+./agentbench.sh --target local --model NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp --tasks 1
+./agentbench.sh --target cloud --model deepseek-v4.1-flash
 ```
+
+Agent runs need Docker and `harbor` (`uv tool install harbor`); the Docker VM needs at least 8 GB RAM, and with colima start it with `--vz-rosetta --memory 8 --cpu 4 --disk 60` because Terminal-Bench images are amd64. Results land in `jobs/` (gitignored); inspect them with `harbor view -o jobs`. `--target local` points OpenCode at the Studio oMLX gateway over Tailscale (API key read over SSH at runtime); `--target cloud` uses OpenCode Go (key read from `~/.pi/agent/auth.json`). Defaults are a 1-task, 1-sample smoke run; pass `--tasks 89 --samples 5` for the full Terminal-Bench pass.
 
 Both `track.sh` and `bench.sh` connect to the Mac Studio over SSH (`STUDIO_SSH`, default `mac-studio`).
 Throughput benchmarks always run through a local gateway wrapper (`127.0.0.1:8000/v1/bench`) for exclusive FIFO scheduling and resident-model cleanup.
