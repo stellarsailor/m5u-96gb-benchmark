@@ -2,6 +2,24 @@
 
 # 로컬 모델 사용 히스토리
 
+## 2026-12-23 · oMLX 0.8.9 (build `4515`)
+
+- 런타임 스택: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
+- 전역 설정: burst=`balanced` · chunked_prefill=`False` · max_conc=`4` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
+- 기본 모델: `Qwen4-35B-A3B-oQ8e-mtp`
+- 설치 모델 (10): `Inkling-2-Mini-UD-Q8_K_XL`, `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-UD-IQ4_XS`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`, `muse-glimmer-1.5-splash`
+- 변경 사항: 추가: `Inkling-2-Mini-UD-Q8_K_XL`, `Qwen3.8-Flash-Next-UD-IQ4_XS`, `muse-glimmer-1.5-splash`; 제거: `Inkling-2-Mini-oQ4e-mtp`, `Muse-Glimmer-1.5-30B-MLX-4bit`
+- 메모: Catalog refresh: Muse Splash Q8_0, filtered helper models, updated model notes, reconciled 0.8.9 benchmarks
+
+## 2026-12-23 · oMLX 0.8.9 (build `4515`)
+
+- 런타임 스택: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
+- 전역 설정: burst=`balanced` · chunked_prefill=`False` · max_conc=`4` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
+- 기본 모델: `Qwen4-35B-A3B-oQ8e-mtp`
+- 설치 모델 (9): `Inkling-2-Mini-oQ4e-mtp`, `Muse-Glimmer-1.5-30B-MLX-4bit`, `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`
+- 변경 사항: oMLX 버전 업그레이드
+- 메모: oMLX 0.8.9 upgrade: quick throughput bench (default model baseline, accuracy deferred)
+
 ## 2026-12-22 · oMLX 0.8.8 (build `4426`)
 
 - 런타임 스택: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`

@@ -2,6 +2,24 @@
 
 # Local Model Usage History
 
+## 2026-12-23 · oMLX 0.8.9 (build `4515`)
+
+- stack: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
+- global settings: burst=`balanced` · chunked_prefill=`False` · max_conc=`4` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
+- default: `Qwen4-35B-A3B-oQ8e-mtp`
+- models (10): `Inkling-2-Mini-UD-Q8_K_XL`, `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-UD-IQ4_XS`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`, `muse-glimmer-1.5-splash`
+- change: added: `Inkling-2-Mini-UD-Q8_K_XL`, `Qwen3.8-Flash-Next-UD-IQ4_XS`, `muse-glimmer-1.5-splash`; removed: `Inkling-2-Mini-oQ4e-mtp`, `Muse-Glimmer-1.5-30B-MLX-4bit`
+- note: Catalog refresh: Muse Splash Q8_0, filtered helper models, updated model notes, reconciled 0.8.9 benchmarks
+
+## 2026-12-23 · oMLX 0.8.9 (build `4515`)
+
+- stack: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`
+- global settings: burst=`balanced` · chunked_prefill=`False` · max_conc=`4` · mem_guard=`aggressive` (0.85/0.95) · gdn_ssd_split=`True` (fp32)
+- default: `Qwen4-35B-A3B-oQ8e-mtp`
+- models (9): `Inkling-2-Mini-oQ4e-mtp`, `Muse-Glimmer-1.5-30B-MLX-4bit`, `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp`, `Qwen3.6-35B-A3B-oQ8e-mtp`, `Qwen3.8-27B-oQ8e-mtp`, `Qwen3.8-Flash-Next-oQ4e-mtp`, `Qwen4-35B-A3B-oQ8e-mtp`, `gemma-4-26B-A4B-it-oQ8e-mtp`, `mlx-community--Qwen3-TTS-12Hz-1.7B-Base-bf16`
+- change: oMLX version upgrade
+- note: oMLX 0.8.9 upgrade: quick throughput bench (default model baseline, accuracy deferred)
+
 ## 2026-12-22 · oMLX 0.8.8 (build `4426`)
 
 - stack: macos `27.3.1` · mlx `0.32.5` · mlx_lm `0.32.3.dev8+g0d4d3d04f` · mlx_vlm `0.8.1`

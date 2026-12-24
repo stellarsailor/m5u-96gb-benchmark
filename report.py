@@ -249,6 +249,17 @@ def row_sort_key(r: dict) -> tuple:
     )
 
 
+_STD_PROMPT_LENS = (1024, 4096, 8192, 16384, 32768, 65536, 131072, 200000)
+
+
+def normalize_prompt_len(pl: int) -> int:
+    """Snap Splash/external-engine token counts to the nearest benchmark size."""
+    if pl <= 0:
+        return pl
+    nearest = min(_STD_PROMPT_LENS, key=lambda x: abs(x - pl))
+    return nearest if abs(nearest - pl) <= max(256, int(pl * 0.01)) else pl
+
+
 def build_latest(tp_rows: list[dict], acc_rows: list[dict], invalid_count: int, lang: str) -> str:
     t = I18N[lang]
     nav = lang_nav(lang, "latest.md")
@@ -278,7 +289,7 @@ def build_latest(tp_rows: list[dict], acc_rows: list[dict], invalid_count: int, 
         models_meta[r["model"]] = r
         b = fmt_batch(r)
         if b == "1":
-            single_latest[(r["model"], r["profile"], int(r["prompt_len"]))] = r
+            single_latest[(r["model"], r["profile"], normalize_prompt_len(int(r["prompt_len"])))] = r
         else:
             batch_latest[(r["model"], r["profile"], int(r["prompt_len"]), b)] = r
 

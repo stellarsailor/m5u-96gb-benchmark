@@ -215,6 +215,15 @@ else:
             },
         })
 
+    model_details = [md for md in model_details if not md.get("is_helper")]
+    notes_path = Path("model_notes.json")
+    notes_map = json.loads(notes_path.read_text()) if notes_path.exists() else {}
+    for md in model_details:
+        q = (notes_map.get(md["id"]) or {}).get("quant")
+        if q:
+            md["quant"] = q
+    all_ids = sorted(md["id"] for md in model_details)
+
     row = {
         "date": os.environ["DATE"],
         "timestamp": os.environ["TIMESTAMP"],
@@ -431,9 +440,10 @@ for lang, out_root in out_roots.items():
             nm = notes_map.get(md["id"]) or {}
             role = pick_lang_text(nm.get("role"), lang) or "-"
             note = pick_lang_text(nm.get("note"), lang).replace("|", "/")
+            quant = nm.get("quant") or md["quant"]
             sz = f"{md['estimated_gb']:.1f}" if md.get("estimated_gb") is not None else "-"
             f.write(
-                f"| `{md['id']}` | {md['engine_type']} | {md['quant']} | {sz} | {fmt_ctx(md.get('ctx'))} | {fmt_flags(md.get('flags'))} | {role} | {note} |\n"
+                f"| `{md['id']}` | {md['engine_type']} | {quant} | {sz} | {fmt_ctx(md.get('ctx'))} | {fmt_flags(md.get('flags'))} | {role} | {note} |\n"
             )
 
 print(f"snapshot saved -> history.jsonl ({len(existing_rows)} rows), history.md & models.md regenerated (en/ko/ja)")
