@@ -14,8 +14,8 @@ This repository evaluates candidate local models on a single 96 GB Mac Studio an
 
 | Workload | Evaluation focus | Current coverage | Planned |
 |---|---|---|---|
-| **Coding** | Code generation and repair, long-code context | `livecodebench` (sandboxed pass@1), `humaneval`, and `mbpp` available in `accuracy.sh`; LiveCodeBench comparison for Flash-Next oQ4e/oQ4h and NemoChonk queued | LiveCodeBench:100 on candidate models; agentic coding via an external harness (SWE-bench / Terminal-Bench) |
-| **Chat / reasoning** | Knowledge, math, science, commonsense, truthfulness | `kmmlu`, `gsm8k`, `arc_challenge`, `hellaswag`, `truthfulqa`, `winogrande` at 50-sample default, 2,300-sample deep, and thinking-mode passes | Ongoing 3-language reports, thinking on/off comparison, role notes in `model_notes.json` |
+| **Coding** | Code generation and repair, long-code context | `livecodebench` (sandboxed pass@1), `humaneval`, and `mbpp` available in `accuracy.sh`; LiveCodeBench for the new Splash models and current candidates still pending | LiveCodeBench:100 on candidate models; agentic coding via an external harness (SWE-bench / Terminal-Bench) |
+| **Chat / reasoning** | Knowledge, math, science, commonsense, truthfulness | `kmmlu`, `gsm8k`, `arc_challenge`, `hellaswag`, `truthfulqa`, `winogrande` at 50-sample default and 0.8.9 deep sizes (KMMLU 500, GSM8K 300, ARC/HellaSwag/WinoGrande 400, TruthfulQA 300) for all 9 current chat models; 3-run repeated throughput with median/IQR/95% CI | Ongoing 3-language reports, thinking on/off comparison, role notes in `model_notes.json` |
 | **Agent** | Tool calling, multi-step task completion | Throughput and general accuracy only; no built-in agent benchmark in oMLX | External agentic harness (tool-calling tests, Terminal-Bench / SWE-bench) recorded alongside these reports |
 | **Vision** | Image QA, OCR, document understanding | VLM throughput rows only; current accuracy suite is text-only | External VLM evaluation suite (MMMU, OCR/document tasks) with VLM prompts tracked separately |
 | **File classification / embedding** | Embedding quality, reranker and classification accuracy | Not covered yet | Labeled local file-classification/retrieval test set and embedding/reranker model records |
@@ -24,7 +24,7 @@ Role conclusions are kept in the model notes, `results/flash-next-oq4e-vs-oq4h.m
 
 ## Mac Studio 96 GB buyer notes
 
-This section summarizes measured behavior that matters when sizing a Mac Studio. All numbers come from this repository's oMLX 0.8.6 runs on a Mac Studio M5 Ultra with 96 GB unified memory.
+This section is a historical snapshot of oMLX 0.8.6 runs on a Mac Studio M5 Ultra with 96 GB unified memory. For current oMLX 0.8.9 results and deep accuracy, see `results/latest.md`.
 
 | Workload example | Weights | Measured peak RAM | Context tested | Throughput PP / TG (tok/s) |
 |---|---:|---:|---|---|
@@ -75,7 +75,7 @@ Practical findings for a 96 GB buyer:
 ./bench.sh --model NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp --skip-accuracy
 
 # 4. Run accuracy benchmarks standalone (custom sample sizes / thinking / full datasets)
-./accuracy.sh --model Qwen4-35B-A3B-oQ6e-mtp --benchmarks kmmlu:50,gsm8k:50 --batch-size 8
+./accuracy.sh --model Qwen3.8-Flash-Next-UD-IQ4_XS --benchmarks kmmlu:50,gsm8k:50 --batch-size 8
 
 # 5. Regenerate all EN/KO/JA markdown reports from results.jsonl
 python3 report.py

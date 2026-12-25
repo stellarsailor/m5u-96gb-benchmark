@@ -14,8 +14,8 @@ oMLXは頻繁にアップデートされ、ディスク上のモデル構成も�
 
 | 用途 | 評価項目 | 現在の範囲 | 予定 |
 |---|---|---|---|
-| **コーディング** | コード生成・修正、長いコード文脈 | `accuracy.sh` で `livecodebench`（サンドボックス pass@1）、`humaneval`、`mbpp` に対応。Flash-Next oQ4e/oQ4h・NemoChonk の LiveCodeBench 比較は待機中 | 候補モデルで LiveCodeBench:100 を実行、外部ハーネスによる SWE-bench / Terminal-Bench 系エージェントコーディング |
-| **チャット・推論** | 知識、数学、科学、常識、真実性 | `kmmlu`, `gsm8k`, `arc_challenge`, `hellaswag`, `truthfulqa`, `winogrande` を既定50問、詳細2,300問、thinkingモードで計測 | 3言語レポートの維持、thinking on/off 比較、`model_notes.json` への役割別メモ |
+| **コーディング** | コード生成・修正、長いコード文脈 | `accuracy.sh` で `livecodebench`（サンドボックス pass@1）、`humaneval`、`mbpp` に対応。新規Splashモデルと現行候補のLiveCodeBenchは待機中 | 候補モデルで LiveCodeBench:100 を実行、外部ハーネスによる SWE-bench / Terminal-Bench 系エージェントコーディング |
+| **チャット・推論** | 知識、数学、科学、常識、真実性 | `kmmlu`, `gsm8k`, `arc_challenge`, `hellaswag`, `truthfulqa`, `winogrande` を既定50問および0.8.9詳細（KMMLU 500、GSM8K 300、ARC/HellaSwag/WinoGrande 400、TruthfulQA 300、現行チャットモデル9件すべて）、3回反復スループット（中央値/IQR/95% CI）で計測 | 3言語レポートの維持、thinking on/off 比較、`model_notes.json` への役割別メモ |
 | **エージェント** | ツール呼び出し、多段階タスク | スループットと一般精度のみ。oMLXに組み込みのエージェント評価なし | 外部エージェントハーネス（ツール呼び出しテスト、Terminal-Bench / SWE-bench）の結果をレポートとともに記録 |
 | **ビジョン** | 画像QA、OCR、文書理解 | VLMのスループット行のみ。精度スイートはテキスト専用 | 外部VLM評価（MMMU、OCR・文書タスク）を追加し、VLMプロンプトを別管理 |
 | **ファイル分類・埋め込み** | 埋め込み品質、リランカー・分類精度 | 未カバー | ラベル付きローカルファイル分類・検索テストセットと埋め込み/リランカーモデルの記録 |
@@ -24,7 +24,7 @@ oMLXは頻繁にアップデートされ、ディスク上のモデル構成も�
 
 ## Mac Studio 96GB 購入検討用の指標
 
-このセクションは Mac Studio のメモリ容量を選ぶ際の実測根拠をまとめたものです。数値はすべて本リポジトリの oMLX 0.8.6、Mac Studio M5 Ultra 96GB 環境での測定値です。
+このセクションは oMLX 0.8.6 時点の歴史資料です。最新の 0.8.9 結果とディープ精度は `results/latest.md` を参照してください。以下の数値は Mac Studio M5 Ultra 96GB 環境での測定値です。
 
 | ワークロード例 | 重み | 実測ピークRAM | 測定コンテキスト | スループット PP / TG (tok/s) |
 |---|---:|---:|---|---|
@@ -73,7 +73,7 @@ oMLXは頻繁にアップデートされ、ディスク上のモデル構成も�
 ./bench.sh --model Qwen4-35B-A3B-oQ8e-mtp --profile profiles/batch.json --note "並列処理確認"
 
 # 4. 精度ベンチマーク実行（例：量子化間の品質比較）
-./accuracy.sh --model Qwen4-35B-A3B-oQ6e-mtp --benchmarks kmmlu:50,gsm8k:50 --batch-size 8
+./accuracy.sh --model Qwen3.8-Flash-Next-UD-IQ4_XS --benchmarks kmmlu:50,gsm8k:50 --batch-size 8
 
 # 5. results.jsonl から EN/KO/JA の全Markdownレポートを再生成
 python3 report.py

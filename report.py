@@ -8,7 +8,9 @@ Generates:
 """
 
 import json
+import math
 import re
+import statistics
 from collections import defaultdict
 from pathlib import Path
 
@@ -30,12 +32,15 @@ I18N = {
         "baseline_label": "Baseline",
         "baseline_desc": "`gen_len=128`, isolated via `gateway /v1/bench` FIFO + resident-model cleanup",
         "leaderboard": "Leaderboard (Single Request — `PP / TG` tok/s)",
+        "repeat_h2": "Repeat Statistics (Single Request — median, n, IQR, 95% CI)",
+        "repeat_cols": ["model", "profile", "prompt", "n", "PP tok/s median (IQR; 95% CI)", "TG tok/s median (IQR; 95% CI)"],
+        "repeat_note": "Values in the leaderboard are medians across valid repeated runs (n=1 where only one valid run exists). 95% CI uses a log-scale t interval for positive throughput values and reflects run-to-run uncertainty.",
         "batched": "Batched Concurrency",
         "acc_summary": "Accuracy Summary (oMLX {ver} — see `accuracy.md`)",
         "detailed": "Detailed Measurements (oMLX {ver})",
         "metrics_legend": "`peak GB`: MLX active peak · `phys GB`: OS process physical footprint peak · `GPU%`: avg/max · `therm`: macOS thermal pressure max (`0` = nominal)",
         "legacy_note": "Note: {n} invalid/superseded row(s) marked `valid: false` in `results.jsonl` are preserved for auditability and excluded from the tables above.",
-        "diff_noise_note": "Note: Throughput is single-run; run-to-run variance can reach ±10–20% from GPU clocks and background cache scans. Values differing by >20% between versions were re-measured, and earlier duplicate rows were marked `valid: false`.",
+        "diff_noise_note": "Note: Throughput values are medians across valid repeated runs where available (n=1 if only one run exists); run-to-run variance can reach ±10–20% from GPU clocks and background cache scans. Values differing by >20% between versions were re-measured, and earlier duplicate rows were marked `valid: false`.",
         "bymodel_title": "Benchmark History by Model",
         "bymodel_empty": "No valid measurements recorded yet.",
         "diff_title": "Cross-Version Benchmark Diff",
@@ -49,7 +54,7 @@ I18N = {
         "acc_empty": "No accuracy benchmarks recorded yet. Run `./accuracy.sh --model <model_id>` to record.",
         "acc_summary_h2": "Summary — best available result per model",
         "acc_all_h2": "All Accuracy Runs",
-        "acc_sample_note": "Note: Sampled runs (e.g. `n=50`) are intended for coarse quantization comparison; treat small 1–2 question differences as within sampling variance.",
+        "acc_sample_note": "Note: The summary is limited to the current model catalog and picks the largest available sample per model/benchmark; it can merge historical runs across oMLX versions, so check All Accuracy Runs for version and date. Removed/historical models remain in All Accuracy Runs. Cells show the 95% Wilson score interval. Sampled runs (e.g. `n=50`) are for coarse comparison; treat small 1–2 question differences as within sampling variance.",
     },
     "ko": {
         "latest_title": "최신 벤치마크 결과 — oMLX {ver}",
@@ -59,12 +64,15 @@ I18N = {
         "baseline_label": "측정 기준",
         "baseline_desc": "`gen_len=128`, `gateway /v1/bench` FIFO 격리 및 상주 모델 사전 정리(eviction) 적용",
         "leaderboard": "리더보드 (단일 요청 — `PP / TG` tok/s)",
+        "repeat_h2": "반복 측정 통계 (단일 요청 — 중앙값, n, IQR, 95% CI)",
+        "repeat_cols": ["모델", "프로필", "프롬프트", "n", "PP tok/s 중앙값 (IQR; 95% CI)", "TG tok/s 중앙값 (IQR; 95% CI)"],
+        "repeat_note": "리더보드 값은 유효한 반복 실행의 중앙값이며, 유효 실행이 1회뿐이면 n=1로 표시합니다. 95% CI는 양수 처리량에 로그 스케일 t-구간을 적용해 실행 간 불확실성을 나타냅니다.",
         "batched": "배치 동시성 (Batched Concurrency)",
         "acc_summary": "정확도 요약 (oMLX {ver} — 상세: `accuracy.md`)",
         "detailed": "전체 상세 측정 (oMLX {ver})",
         "metrics_legend": "`peak GB`: MLX 활성 피크 · `phys GB`: OS 프로세스 물리 메모리 피크 · `GPU%`: 평균/최대 · `therm`: macOS 열 압력 최대치 (`0` = 정상)",
         "legacy_note": "참고: `results.jsonl`에 `valid: false`로 표시된 무효/대체 {n}개 행은 감사 이력 보존을 위해 유지되며 위 표에서는 제외됩니다.",
-        "diff_noise_note": "참고: 처리량은 단일 실행 측정이라 GPU 클럭·백그라운드 캐시 스캔 영향으로 10~20% 편차가 날 수 있어요. 버전 간 20% 이상 차이 난 값은 재측정했고, 이전 중복 행은 `valid: false`로 표시했어요.",
+        "diff_noise_note": "참고: 처리량 값은 유효한 반복 실행이 있으면 중앙값을 사용하며, 1회뿐이면 n=1입니다. GPU 클럭·백그라운드 캐시 스캔 영향으로 10~20% 편차가 날 수 있어요. 버전 간 20% 이상 차이 난 값은 재측정했고, 이전 중복 행은 `valid: false`로 표시했어요.",
         "bymodel_title": "모델별 벤치마크 히스토리",
         "bymodel_empty": "아직 기록된 유효 측정 결과가 없습니다.",
         "diff_title": "버전 간 벤치마크 비교 (Δ%)",
@@ -78,7 +86,7 @@ I18N = {
         "acc_empty": "아직 기록된 정확도 벤치마크가 없습니다. `./accuracy.sh --model <model_id>`로 측정하세요.",
         "acc_summary_h2": "요약 — 모델별 최적 결과",
         "acc_all_h2": "전체 정확도 실행 기록",
-        "acc_sample_note": "참고: 샘플링 실행(예: `n=50`)은 양자화 간 큰 경향 비교용이며, 1~2문항 차이는 표본 오차 범위로 해석하세요.",
+        "acc_sample_note": "참고: 요약 표는 현재 모델 카탈로그로 한정하며 모델/벤치마크별 가장 큰 표본을 고르고 oMLX 버전이 다른 과거 실행을 합칠 수 있으니 버전과 날짜는 전체 정확도 실행 표에서 확인하세요. 삭제된 과거 모델은 전체 정확도 실행 표에만 남아 있어요. 각 셀의 괄호 안은 95% Wilson 신뢰구간이에요. 샘플 실행(예: `n=50`)은 양자화 간 큰 경향 비교용이며, 1~2문항 차이는 표본 오차 범위로 해석하세요.",
     },
     "ja": {
         "latest_title": "最新ベンチマーク結果 — oMLX {ver}",
@@ -88,12 +96,15 @@ I18N = {
         "baseline_label": "測定基準",
         "baseline_desc": "`gen_len=128`、`gateway /v1/bench` による排他FIFOと常駐モデル事前解放（eviction）を適用",
         "leaderboard": "リーダーボード（単一リクエスト — `PP / TG` tok/s）",
+        "repeat_h2": "反復測定統計（単一リクエスト — 中央値、n、IQR、95% CI）",
+        "repeat_cols": ["モデル", "プロファイル", "プロンプト", "n", "PP tok/s 中央値（IQR; 95% CI）", "TG tok/s 中央値（IQR; 95% CI）"],
+        "repeat_note": "リーダーボードの値は有効な反復実行の中央値で、有効実行が1回のみの場合は n=1 です。95% CI は正のスループット値にログスケールの t 区間を適用し、実行間の不確実性を示します。",
         "batched": "バッチ並列処理（Batched Concurrency）",
         "acc_summary": "精度サマリー（oMLX {ver} — 詳細: `accuracy.md`）",
         "detailed": "詳細測定ログ（oMLX {ver}）",
         "metrics_legend": "`peak GB`: MLXアクティブピーク · `phys GB`: OSプロセス物理メモリピーク · `GPU%`: 平均/最大 · `therm`: macOS熱圧力最大値（`0` = 正常）",
         "legacy_note": "注: `results.jsonl` 内の `valid: false` マーク付きの無効・差し替え行 {n} 件は監査履歴として保持しつつ、上記の表からは除外しています。",
-        "diff_noise_note": "注: スループットは1回限りの測定のため、GPUクロックやバックグラウンドのキャッシュスキャンの影響で10〜20%のばらつきが出ることがあります。バージョン間で20%以上差が出た値は再測定し、以前の重複行は `valid: false` としています。",
+        "diff_noise_note": "注: スループット値は有効な反復実行があれば中央値を使い、1回のみなら n=1 です。GPUクロックやバックグラウンドのキャッシュスキャンの影響で10〜20%のばらつきが出ることがあります。バージョン間で20%以上差が出た値は再測定し、以前の重複行は `valid: false` としています。",
         "bymodel_title": "モデル別ベンチマーク履歴",
         "bymodel_empty": "有効な測定結果はまだ記録されていません。",
         "diff_title": "バージョン間ベンチマーク比較（Δ%）",
@@ -107,7 +118,7 @@ I18N = {
         "acc_empty": "精度ベンチマークはまだ記録されていません。`./accuracy.sh --model <model_id>` で実行してください。",
         "acc_summary_h2": "サマリー — モデル別のベスト結果",
         "acc_all_h2": "全精度テスト履歴",
-        "acc_sample_note": "注: サンプリング実行（例: `n=50`）は量子化間の傾向把握を目的としており、1〜2問の差は標本誤差の範囲として扱ってください。",
+        "acc_sample_note": "注: サマリー表は現在のモデルカタログに限定し、モデル/ベンチマークごとに最大のサンプルを選びますが、oMLXバージョンの異なる過去実行を混在させることがあるため、バージョンと日付は全精度実行表で確認してください。削除済みの過去モデルは全精度実行表にのみ残しています。各セルの括弧内は95% Wilson信頼区間です。サンプル実行（例：`n=50`）は量子化間の傾向把握を目的としており、1〜2問の差は標本誤差の範囲として扱ってください。",
     },
 }
 
@@ -238,6 +249,26 @@ def load_rows() -> list[dict]:
     return rows
 
 
+def _model_notes() -> dict:
+    p = REPO / "model_notes.json"
+    if not p.exists():
+        return {}
+    try:
+        data = json.loads(p.read_text())
+    except Exception:
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, dict)}
+
+
+def model_quant(model: str, fallback) -> str | None:
+    note = _model_notes().get(model) or {}
+    return note.get("quant") or fallback
+
+
+def current_catalog_models() -> set[str]:
+    return set(_model_notes().keys())
+
+
 def row_sort_key(r: dict) -> tuple:
     return (
         r.get("date") or "",
@@ -247,6 +278,72 @@ def row_sort_key(r: dict) -> tuple:
         int(r.get("prompt_len") or 0),
         str(r.get("batch") or ""),
     )
+
+
+_T_CRIT_95 = {
+    1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447,
+    7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179,
+    13: 2.160, 14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101,
+    19: 2.093, 20: 2.086, 25: 2.060, 30: 2.042,
+}
+
+
+def _percentile(sorted_vals: list[float], p: float) -> float:
+    if len(sorted_vals) == 1:
+        return sorted_vals[0]
+    pos = (len(sorted_vals) - 1) * p
+    lo = int(pos)
+    hi = min(lo + 1, len(sorted_vals) - 1)
+    return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (pos - lo)
+
+
+def fmt_stat_cell(vals: list[float], digits: int = 1) -> str:
+    clean = [float(v) for v in vals if v is not None]
+    if not clean:
+        return "-"
+    med = statistics.median(clean)
+    if len(clean) == 1:
+        return f"{med:.{digits}f} (n=1)"
+    ordered = sorted(clean)
+    q1, q3 = _percentile(ordered, 0.25), _percentile(ordered, 0.75)
+    sd = statistics.stdev(clean)
+    if sd == 0:
+        ci = f"{med:.{digits}f}–{med:.{digits}f}"
+    else:
+        tcrit = _T_CRIT_95.get(len(clean) - 1, 1.96)
+        if all(v > 0 for v in clean):
+            logs = [math.log(v) for v in clean]
+            lmean = sum(logs) / len(logs)
+            lhalf = tcrit * statistics.stdev(logs) / math.sqrt(len(logs))
+            lo, hi = math.exp(lmean - lhalf), math.exp(lmean + lhalf)
+        else:
+            mean = sum(clean) / len(clean)
+            half = tcrit * sd / math.sqrt(len(clean))
+            lo, hi = max(0.0, mean - half), mean + half
+        ci = f"{lo:.{digits}f}–{hi:.{digits}f}"
+    return f"{med:.{digits}f} (IQR {q1:.{digits}f}–{q3:.{digits}f}; 95% CI {ci})"
+
+
+def wilson_ci(correct: int, total: int, z: float = 1.96) -> tuple[float, float]:
+    if total <= 0:
+        return 0.0, 0.0
+    p = correct / total
+    denom = 1 + z * z / total
+    center = (p + z * z / (2 * total)) / denom
+    half = z * math.sqrt((p * (1 - p) + z * z / (4 * total)) / total) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
+def fmt_acc_cell(ar: dict | None) -> str:
+    if not ar:
+        return "-"
+    acc = ar.get("accuracy")
+    total = int(ar.get("total") or 0)
+    correct = int(ar.get("correct") or 0)
+    if total > 0 and acc is not None:
+        lo, hi = wilson_ci(correct, total)
+        return f"**{fmt_pct(acc)}** ({correct}/{total}; 95% CI {lo * 100:.1f}–{hi * 100:.1f}%)"
+    return f"**{fmt_pct(acc)}** ({correct}/{total})"
 
 
 _STD_PROMPT_LENS = (1024, 4096, 8192, 16384, 32768, 65536, 131072, 200000)
@@ -282,16 +379,26 @@ def build_latest(tp_rows: list[dict], acc_rows: list[dict], invalid_count: int, 
     if stack.get("mlx_vlm"):
         stack_bits.append(f"mlx-vlm `{stack['mlx_vlm']}`")
 
-    single_latest: dict[tuple, dict] = {}
+    single_samples: dict[tuple, list[dict]] = defaultdict(list)
     batch_latest: dict[tuple, dict] = {}
     models_meta: dict[str, dict] = {}
     for r in ver_rows:
         models_meta[r["model"]] = r
         b = fmt_batch(r)
         if b == "1":
-            single_latest[(r["model"], r["profile"], normalize_prompt_len(int(r["prompt_len"])))] = r
+            single_samples[(r["model"], r["profile"], normalize_prompt_len(int(r["prompt_len"])))].append(r)
         else:
             batch_latest[(r["model"], r["profile"], int(r["prompt_len"]), b)] = r
+
+    single_latest: dict[tuple, dict] = {}
+    for key, rs in single_samples.items():
+        base = dict(rs[-1])
+        base["pp_tok_s"] = statistics.median([float(r["pp_tok_s"]) for r in rs if r.get("pp_tok_s") is not None])
+        base["tg_tok_s"] = statistics.median([float(r["tg_tok_s"]) for r in rs if r.get("tg_tok_s") is not None])
+        peaks = [float(r["peak_mem_gb"]) for r in rs if r.get("peak_mem_gb") is not None]
+        if peaks:
+            base["peak_mem_gb"] = max(peaks)
+        single_latest[key] = base
 
     has_64k = any(pl == 65536 and prof == "code_python" for (_, prof, pl) in single_latest)
     has_128k = any(pl == 131072 and prof == "code_python" for (_, prof, pl) in single_latest)
@@ -347,12 +454,42 @@ def build_latest(tp_rows: list[dict], acc_rows: list[dict], invalid_count: int, 
         max_peak = max(peaks) if peaks else meta.get("peak_mem_gb")
         row_cells = [
             f"`{model}`",
-            str(meta.get("quant") or "-"),
+            str(model_quant(model, meta.get("quant")) or "-"),
             fmt_num(meta.get("model_size_gb")),
             fmt_ctx(meta.get("ctx")),
             fmt_flags(meta),
         ] + [cell(model, prof, pl) for (_, prof, pl) in pivot_cols] + [fmt_num(max_peak)]
         lines.append("| " + " | ".join(row_cells) + " |")
+
+    if single_samples:
+        cols = t["repeat_cols"]
+        lines.extend(
+            [
+                "",
+                f"## {t['repeat_h2']}",
+                "",
+                "| " + " | ".join(cols) + " |",
+                "|---|---|---:|---:|---|---|",
+            ]
+        )
+        for (m, prof, pl), rs in sorted(single_samples.items()):
+            pp_vals = [r.get("pp_tok_s") for r in rs]
+            tg_vals = [r.get("tg_tok_s") for r in rs]
+            lines.append(
+                "| "
+                + " | ".join(
+                    [
+                        f"`{m}`",
+                        str(prof),
+                        str(pl),
+                        str(len(rs)),
+                        fmt_stat_cell(pp_vals),
+                        fmt_stat_cell(tg_vals),
+                    ]
+                )
+                + " |"
+            )
+        lines.extend(["", f"> {t['repeat_note']}"])
 
     if batch_latest:
         lines.extend(
@@ -419,7 +556,7 @@ def build_latest(tp_rows: list[dict], acc_rows: list[dict], invalid_count: int, 
             cells = []
             for s in suites:
                 ar = acc_latest.get((m, s))
-                cells.append(f"**{fmt_pct(ar.get('accuracy'))}** ({ar.get('correct')}/{ar.get('total')})" if ar else "-")
+                cells.append(fmt_acc_cell(ar))
             lines.append("| " + " | ".join([f"`{m}`", str(sample.get("quant") or "-")] + cells) + " |")
 
     lines.extend(
@@ -546,9 +683,21 @@ def build_diff(tp_rows: list[dict], lang: str) -> str:
     prev_v, curr_v = versions[-2], versions[-1]
 
     def latest_map(ver: str) -> dict[tuple, dict]:
-        out = {}
+        grouped: dict[tuple, list[dict]] = defaultdict(list)
         for r in sorted([x for x in tp_rows if x["omlx_version"] == ver], key=row_sort_key):
-            out[(r["model"], r.get("checkpoint") or "", r["profile"], int(r["prompt_len"]), fmt_batch(r))] = r
+            key = (r["model"], r.get("checkpoint") or "", r["profile"], normalize_prompt_len(int(r["prompt_len"])), fmt_batch(r))
+            grouped[key].append(r)
+        out = {}
+        for key, rs in grouped.items():
+            base = dict(rs[-1])
+            for field in ("pp_tok_s", "tg_tok_s"):
+                vals = [float(x[field]) for x in rs if x.get(field) is not None]
+                if vals:
+                    base[field] = statistics.median(vals)
+            peaks = [float(x["peak_mem_gb"]) for x in rs if x.get("peak_mem_gb") is not None]
+            if peaks:
+                base["peak_mem_gb"] = max(peaks)
+            out[key] = base
         return out
 
     prev_map = latest_map(prev_v)
@@ -626,8 +775,10 @@ def build_accuracy(acc_rows: list[dict], lang: str) -> str:
         return "\n".join(lines) + "\n"
 
     rows = sorted(acc_rows, key=row_sort_key)
-    suites = sorted({r["benchmark"] for r in rows})
-    models = sorted({r["model"] for r in rows})
+    catalog = current_catalog_models()
+    summary_rows = [r for r in rows if not catalog or r["model"] in catalog]
+    suites = sorted({r["benchmark"] for r in summary_rows})
+    models = sorted({r["model"] for r in summary_rows})
     latest_map = {}
     for r in rows:
         key = (r["model"], r["benchmark"])
@@ -645,17 +796,17 @@ def build_accuracy(acc_rows: list[dict], lang: str) -> str:
         ]
     )
     for m in models:
-        sample = next(r for r in reversed(sorted(rows, key=row_sort_key)) if r["model"] == m)
+        sample = next(r for r in reversed(sorted(summary_rows, key=row_sort_key)) if r["model"] == m)
         cells = []
         for s in suites:
             r = latest_map.get((m, s))
-            cells.append(f"**{fmt_pct(r.get('accuracy'))}** ({r.get('correct')}/{r.get('total')})" if r else "-")
+            cells.append(fmt_acc_cell(r))
         lines.append(
             "| "
             + " | ".join(
                 [
                     f"`{m}`",
-                    str(sample.get("quant") or "-"),
+                    str(model_quant(m, sample.get("quant")) or "-"),
                     fmt_num(sample.get("model_size_gb")),
                     fmt_flags(sample),
                 ]
@@ -700,7 +851,15 @@ def build_accuracy(acc_rows: list[dict], lang: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _self_check() -> None:
+    lo, hi = wilson_ci(48, 50)
+    assert lo < 0.96 < hi
+    assert "IQR" in fmt_stat_cell([1.0, 2.0, 3.0])
+    assert fmt_stat_cell([42.0]) == "42.0 (n=1)"
+
+
 def main() -> None:
+    _self_check()
     rows = load_rows()
     valid = [r for r in rows if r.get("valid", True) is not False]
     invalid_count = len(rows) - len(valid)

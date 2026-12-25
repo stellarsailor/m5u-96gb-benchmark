@@ -14,8 +14,8 @@ oMLX는 빠르게 업데이트되고 디스크에 유지하는 모델도 계속 
 
 | 작업 부하 | 평가 항목 | 현재 범위 | 예정 |
 |---|---|---|---|
-| **코딩** | 코드 생성·수정, 긴 코드 컨텍스트 | `accuracy.sh`에서 `livecodebench`(샌드박스 pass@1), `humaneval`, `mbpp` 지원. Flash-Next oQ4e/oQ4h·NemoChonk LiveCodeBench 비교 대기 중 | 후보 모델 대상 LiveCodeBench:100 실행, 외부 하네스 기반 SWE-bench / Terminal-Bench 에이전트 코딩 |
-| **대화·추론** | 지식, 수학, 과학, 상식, 진실성 | `kmmlu`, `gsm8k`, `arc_challenge`, `hellaswag`, `truthfulqa`, `winogrande` 기본 50문항, 심화 2,300문항, thinking 모드 측정 | 3개 언어 리포트 유지, thinking on/off 비교, `model_notes.json` 역할별 메모 |
+| **코딩** | 코드 생성·수정, 긴 코드 컨텍스트 | `accuracy.sh`에서 `livecodebench`(샌드박스 pass@1), `humaneval`, `mbpp` 지원. 신규 Splash 모델과 현재 후보의 LiveCodeBench는 아직 대기 중 | 후보 모델 대상 LiveCodeBench:100 실행, 외부 하네스 기반 SWE-bench / Terminal-Bench 에이전트 코딩 |
+| **대화·추론** | 지식, 수학, 과학, 상식, 진실성 | `kmmlu`, `gsm8k`, `arc_challenge`, `hellaswag`, `truthfulqa`, `winogrande` 기본 50문항 및 0.8.9 심화(KMMLU 500, GSM8K 300, ARC/HellaSwag/WinoGrande 400, TruthfulQA 300, 현재 채팅 모델 9개 전체), 3회 반복 처리량(중앙값/IQR/95% CI) | 3개 언어 리포트 유지, thinking on/off 비교, `model_notes.json` 역할별 메모 |
 | **에이전트** | 도구 호출, 다단계 작업 수행 | 처리량·일반 정확도만 있고 oMLX 내장 에이전트 벤치마크 없음 | 외부 에이전트 하네스(도구 호출 테스트, Terminal-Bench / SWE-bench) 결과를 리포트와 함께 기록 |
 | **비전** | 이미지 QA, OCR, 문서 이해 | VLM 처리량 행만 있고 정확도 스위트는 텍스트 전용 | 외부 VLM 평가(MMMU, OCR·문서 과제) 추가 및 VLM 프롬프트 별도 관리 |
 | **파일 분류·임베딩** | 임베딩 품질, 리랭커·분류 정확도 | 아직 미커버 | 라벨링된 로컬 파일 분류·검색 테스트셋과 임베딩/리랭커 모델 기록 |
@@ -24,7 +24,7 @@ oMLX는 빠르게 업데이트되고 디스크에 유지하는 모델도 계속 
 
 ## Mac Studio 96GB 구매 참고 지표
 
-이 섹션은 Mac Studio 용량을 고를 때 참고할 실측 근거를 정리한 것입니다. 모든 수치는 이 저장소의 oMLX 0.8.6, Mac Studio M5 Ultra 96GB 환경에서 측정한 값입니다.
+이 섹션은 oMLX 0.8.6 시점의 역사 자료예요. 최신 0.8.9 결과와 심층 정확도는 `results/latest.md`에서 확인하세요. 아래 수치는 Mac Studio M5 Ultra 96GB 환경에서 측정한 값입니다.
 
 | 작업 예시 | 가중치 | 실측 피크 RAM | 측정 컨텍스트 | 처리량 PP / TG (tok/s) |
 |---|---:|---:|---|---|
@@ -73,7 +73,7 @@ oMLX는 빠르게 업데이트되고 디스크에 유지하는 모델도 계속 
 ./bench.sh --model Qwen4-35B-A3B-oQ8e-mtp --profile profiles/batch.json --note "동시성 확인"
 
 # 4. 정확도 벤치마크 실행 (예: 양자화 간 품질 비교)
-./accuracy.sh --model Qwen4-35B-A3B-oQ6e-mtp --benchmarks kmmlu:50,gsm8k:50 --batch-size 8
+./accuracy.sh --model Qwen3.8-Flash-Next-UD-IQ4_XS --benchmarks kmmlu:50,gsm8k:50 --batch-size 8
 
 # 5. results.jsonl에서 EN/KO/JA 마크다운 리포트 전체 재생성
 python3 report.py
